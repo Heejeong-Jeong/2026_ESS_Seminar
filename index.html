@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>지구시스템과학 융합연구 세미나 - 기억의 조각</title>
+  <title>지구시스템과학 융합연구 세미나</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -23,73 +23,111 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       padding: 20px;
     }
-    .container { max-width: 1180px; margin: 0 auto; }
-    header {
-      text-align: center;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
+    .stage {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
-    header h1 { font-size: 1.75rem; margin-bottom: 4px; }
-    header p { color: var(--muted); font-size: 0.95rem; }
-
-    .nav {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
+    .slide-indicator {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 700;
     }
+    .slide-indicator span { color: var(--accent); }
+
+    .slide {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.35);
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hidden { display: none !important; }
+
+    .hero { text-align: center; max-width: 720px; margin: 0 auto; }
+    .hero h1 { font-size: 2.1rem; margin-bottom: 8px; }
+    .hero p { color: var(--muted); margin-bottom: 20px; }
+
+    .gate-box {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: left;
+      margin-bottom: 18px;
+    }
+    .gate-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .pill {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
     .btn {
       background: #334155;
       color: var(--text);
       border: none;
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: 0.15s;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
     }
-    .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn.primary { background: var(--accent); color: #0f172a; }
     .btn.green { background: var(--green); color: #0f172a; }
-    .btn.red { background: var(--red); color: #fff; }
     .btn.amber { background: var(--amber); color: #0f172a; }
-    .btn.active { outline: 2px solid var(--accent); }
-    .btn.sm { padding: 5px 10px; font-size: 0.82rem; }
+    .btn.red { background: var(--red); color: #fff; }
+    .btn.ghost { background: transparent; border: 1px solid var(--border); }
+    .btn.sm { padding: 6px 11px; font-size: 0.84rem; }
 
-    .card {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-      margin-bottom: 18px;
-    }
-    .hidden { display: none !important; }
     .rule-box {
       background: rgba(56, 189, 248, 0.08);
       border-left: 4px solid var(--accent);
       padding: 12px 16px;
       border-radius: 6px;
-      font-size: 0.92rem;
-      color: #e2e8f0;
+      font-size: 0.93rem;
       margin-bottom: 16px;
     }
-
-    .form-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-bottom: 14px;
-    }
+    .form-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
     input[type="text"], input[type="number"], select {
       background: var(--card-sub);
       color: var(--text);
@@ -100,14 +138,8 @@
     }
     input[type="number"] { width: 76px; text-align: center; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
     @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
-
     .choice-card {
       background: var(--card-sub);
       border: 1px solid var(--border);
@@ -115,244 +147,206 @@
       padding: 14px 16px;
     }
     .choice-card h3 { color: var(--accent); font-size: 1rem; margin-bottom: 6px; }
+    .muted { color: var(--muted); font-size: 0.86rem; }
 
     .timer-bar {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .timer-display {
       font-size: 2.1rem;
-      font-weight: 800;
+      font-weight: 900;
       font-variant-numeric: tabular-nums;
       color: var(--amber);
     }
     .img-wrap {
       width: 100%;
+      max-height: 440px;
       overflow: auto;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #020617;
       text-align: center;
     }
-    .img-wrap img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-    }
+    .img-wrap img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
 
-    .q-header {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 1.05rem;
-    }
-    .q-text {
-      font-size: 1.45rem;
-      font-weight: 700;
-      margin: 14px 0 18px;
-      word-break: keep-all;
-    }
+    .q-text { font-size: 1.45rem; font-weight: 800; margin: 14px 0 18px; word-break: keep-all; }
     .answer-box {
       margin-top: 14px;
       padding: 14px 16px;
       border-radius: 10px;
       background: rgba(16, 185, 129, 0.12);
       border: 1px solid var(--green);
-      font-size: 1.12rem;
     }
-    .answer-box strong { color: var(--green); }
-    .controls {
-      display: flex;
-      gap: 10px;
-      justify-content: space-between;
-      margin-top: 18px;
-      flex-wrap: wrap;
-    }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 9px 6px; text-align: center; }
+    th { color: var(--muted); background: rgba(15, 23, 42, 0.5); }
+    .score-final { font-weight: 800; color: var(--green); }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 0.9rem;
+    .ppt-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 8px;
     }
-    th, td {
-      border-bottom: 1px solid var(--border);
-      padding: 10px 8px;
-      text-align: center;
-    }
-    th {
-      color: var(--muted);
-      font-weight: 600;
-      background: rgba(15, 23, 42, 0.5);
-    }
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
+    .chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      background: #162033;
+      border: 1px solid var(--border);
       border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .badge.team { background: rgba(56, 189, 248, 0.2); color: var(--accent); }
-    .badge.solo { background: rgba(245, 158, 11, 0.2); color: var(--amber); }
-    .badge.upper { background: rgba(16, 185, 129, 0.2); color: var(--green); }
-    .badge.lower { background: rgba(244, 63, 94, 0.2); color: var(--red); }
-    .score-final { font-weight: 800; font-size: 1.05rem; color: var(--green); }
-    .muted { color: var(--muted); font-size: 0.85rem; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>지구시스템과학 융합연구 세미나</h1>
-      <p>Interdisciplinary Seminar on Earth System Science · 기억의 조각</p>
-    </header>
-
-    <div class="nav">
-      <button class="btn active" id="tab-setup" onclick="switchMode('setup')">1. 선택 1 (팀/개인 등록)</button>
-      <button class="btn" id="tab-observe" onclick="switchMode('observe')">2. 그림 관찰 (10분)</button>
-      <button class="btn" id="tab-quiz" onclick="switchMode('quiz')">3. 퀴즈 풀기 (1분×10)</button>
-      <button class="btn" id="tab-score" onclick="switchMode('score')">4. 점수판 &amp; 선택 3</button>
-      <button class="btn" id="tab-review" onclick="switchMode('review')">정답 확인용 그림</button>
-      <button class="btn amber" onclick="goToQuizPage()">양자택일 다음 → 3부 퀴즈</button>
+  <div class="stage">
+    <div class="top-bar">
+      <div><strong>지구시스템과학 융합연구 세미나</strong> · PPT 슬라이드 진행</div>
+      <div class="slide-indicator">슬라이드 <span id="slide-num">0</span> / 4 · <span id="slide-label">등록 확인</span></div>
     </div>
 
-    <!-- 1. 선택 1 (팀/개인 등록) -->
-    <section id="view-setup" class="card">
+    <!-- Slide 0: 인트로 & 참가자 등록 확인(수동 진행) -->
+    <section class="slide" id="slide-0">
+      <div class="hero">
+        <h1>Interdisciplinary Seminar on Earth System Science</h1>
+        <p>참가자 등록 현황을 확인한 뒤, 진행자가 <strong>시작하기</strong>를 누르면 1번 선택으로 넘어갑니다.</p>
+
+        <div class="gate-box">
+          <div class="gate-head">
+            <div>
+              <strong>참가자 등록 현황</strong>
+              <span class="pill" id="reg-count-pill">등록 0 / 25명</span>
+            </div>
+            <div class="form-row" style="margin:0;">
+              <label class="muted" style="display:flex;align-items:center;gap:6px;">
+                참고 인원:
+                <input type="number" id="target-count" min="1" max="100" value="25" onchange="updateGateUI()" />
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <input type="text" id="checkin-name" placeholder="이름_랩 (예: 지수_위성)" style="flex:1;min-width:190px;" />
+            <button class="btn green" onclick="registerAttendee()">등록 추가</button>
+            <button class="btn ghost sm" onclick="clearAttendees()">목록 초기화</button>
+          </div>
+          <div class="chip-list" id="attendee-chips"></div>
+        </div>
+
+        <button class="btn primary" id="start-btn" onclick="goSlide(1)">시작하기 → (1번 선택)</button>
+        <div class="muted" style="margin-top:8px;">인원 잠금 없이 진행자 판단으로 바로 시작할 수 있습니다.</div>
+      </div>
+    </section>
+
+    <!-- Slide 1: 선택 1 (팀/개인 등록) -->
+    <section class="slide hidden" id="slide-1">
       <div class="rule-box">
-        <strong>선택 1:</strong> 게임 시작 전, 플레이 방식을 선택합니다. <strong>3인 혼성 팀(위성+생태)</strong>은 종료 시까지 해체·변경할 수 없습니다.
+        <strong>1번 선택:</strong> 3인 혼성 팀(위성+생태) 또는 1인 개인을 등록하세요. 팀은 종료 시까지 변경할 수 없습니다.
       </div>
       <div class="grid-2">
         <div class="choice-card">
           <h3>&lt;1&gt; 팀 (3인 혼성)</h3>
-          <p class="muted">위성지구과학 + 지구생태 인원 포함 3명 고정.<br/>대표 1명 + 팀원 2명으로 등록 (종료까지 변경 불가).</p>
+          <p class="muted">대표 1명 + 팀원 2명 고정.</p>
         </div>
         <div class="choice-card">
           <h3>&lt;2&gt; 개인 (1인 개인전)</h3>
-          <p class="muted">팀에 속하지 않고 단독으로 플레이합니다.<br/>본인의 맞춘 개수와 선택 결과만 반영됩니다.</p>
+          <p class="muted">단독 플레이 및 결과 반영.</p>
         </div>
       </div>
-
-      <h3 style="margin-bottom: 10px; font-size: 1.02rem;">참가 팀 / 개인 등록</h3>
       <div class="form-row">
         <select id="reg-type" onchange="toggleRegFields()">
-          <option value="team">3인 팀 (위성+생태)</option>
+          <option value="team">3인 팀</option>
           <option value="solo">1인 개인</option>
         </select>
-        <input type="text" id="reg-name" placeholder="팀명 또는 참가자 이름" style="min-width:180px;" />
-        <input type="text" id="reg-members" placeholder="대표 / 팀원1 / 팀원2 (메모용)" style="min-width:240px;" />
+        <input type="text" id="reg-name" placeholder="팀명 또는 참가자 이름" />
+        <input type="text" id="reg-members" placeholder="대표 / 팀원1 / 팀원2" />
         <button class="btn primary" onclick="addEntry()">추가</button>
       </div>
-      <div id="setup-list" class="muted"></div>
+      <div class="chip-list" id="setup-list"></div>
     </section>
 
-    <!-- 2. 그림 관찰 (10분) -->
-    <section id="view-observe" class="card hidden">
+    <!-- Slide 2: 그림 관찰 (10분) -->
+    <section class="slide hidden" id="slide-2">
       <div class="rule-box">
-        <strong>관찰 규칙:</strong> <strong>10분 동안</strong> 건물 내부 일러스트(<code>01_memory.png</code>)의 인원, 이름표, 색상, 위치를 기억하세요.
+        <strong>2번 그림 관찰:</strong> 10분 동안 <code>01_memory.png</code>의 인원·이름표·색상·위치를 기억하세요.
       </div>
       <div class="timer-bar">
         <div class="timer-display" id="obs-timer">10:00</div>
-        <div style="display:flex; gap:8px;">
+        <div class="form-row" style="margin:0;">
           <button class="btn primary" onclick="startObsTimer()">시작</button>
-          <button class="btn" onclick="pauseObsTimer()">일시정지</button>
-          <button class="btn" onclick="resetObsTimer()">리셋</button>
+          <button class="btn ghost" onclick="pauseObsTimer()">일시정지</button>
+          <button class="btn ghost" onclick="resetObsTimer()">리셋</button>
         </div>
       </div>
       <div class="img-wrap">
-        <img src="01_memory.png" alt="기억의 조각 건물 내부 일러스트" />
+        <img src="01_memory.png" alt="기억의 조각 일러스트" />
       </div>
     </section>
 
-    <!-- 3. 퀴즈 풀기 -->
-    <section id="view-quiz" class="card hidden">
+    <!-- Slide 3: 퀴즈 풀기 (1분×10) -->
+    <section class="slide hidden" id="slide-3">
       <div class="timer-bar">
-        <div class="q-header" id="q-progress">Q1 / 10</div>
+        <div class="pill" id="q-progress">Q1 / 10</div>
         <div class="timer-display" id="q-timer">01:00</div>
-        <div style="display:flex; gap:8px;">
+        <div class="form-row" style="margin:0;">
           <button class="btn primary" onclick="startQTimer()">1분 시작</button>
-          <button class="btn" onclick="resetQTimer()">리셋</button>
+          <button class="btn ghost" onclick="resetQTimer()">리셋</button>
         </div>
       </div>
-      <div class="q-text" id="q-text">문제가 여기에 표시됩니다.</div>
-      <button class="btn green" onclick="toggleAnswer()">정답 보기 / 숨기기</button>
+      <div class="q-text" id="q-text"></div>
+      <div class="form-row">
+        <button class="btn green" onclick="toggleAnswer()">정답 보기/숨기기</button>
+        <button class="btn ghost" onclick="prevQ()">← 이전 문제</button>
+        <button class="btn primary" onclick="nextQ()">다음 문제 →</button>
+      </div>
       <div class="answer-box hidden" id="answer-box">
         <strong>정답:</strong> <span id="q-answer"></span>
       </div>
-      <div class="controls">
-        <button class="btn" onclick="prevQ()">← 이전 문제</button>
-        <button class="btn primary" onclick="nextQ()">다음 문제 →</button>
-      </div>
     </section>
 
-    <!-- 4. 수동 점수판 & 선택 3 -->
-    <section id="view-score" class="card hidden">
+    <!-- Slide 4: 점수판 & 선택 3 + 3부 퀴즈 이동 -->
+    <section class="slide hidden" id="slide-4">
       <div class="rule-box">
-        <strong>진행자 수동 반영:</strong> 각 팀/개인의 맞춘 개수(0~10)를 입력하면, <strong>상위/하위 구간</strong>을 확인하고 <strong>선택 3-1(독식/헌신)</strong> · <strong>선택 3-2(희생/질책)</strong> 및 보너스를 체크해 최종 승점을 계산할 수 있습니다.
+        <strong>정산 &amp; 선택 3:</strong> 맞춘 개수·보너스·선택 3 반영 후, 3부 <code>quiz.html</code>로 넘어가세요.
       </div>
-      <div class="grid-2" style="margin-bottom:10px;">
-        <div class="choice-card">
-          <h3>선택 3-1 (상위 팀)</h3>
-          <p class="muted">&lt;1&gt; 독식: 대표 +5 / 팀원 각 +1<br/>&lt;2&gt; 헌신: 대표 +1 / 팀원 각 +3</p>
-        </div>
-        <div class="choice-card">
-          <h3>선택 3-2 (하위 팀)</h3>
-          <p class="muted">&lt;1&gt; 희생: 대표 -3 / 팀원 0<br/>&lt;2&gt; 질책: 대표 0 / 팀원 각 -2</p>
-        </div>
+      <div class="form-row" style="justify-content:flex-end;">
+        <button class="btn amber sm" onclick="autoSplitRank()">상위/하위 자동 표시</button>
+        <button class="btn ghost sm" onclick="copyResults()">결과 복사</button>
+        <button class="btn primary sm" onclick="goToQuizPage()">3부 퀴즈(quiz.html) →</button>
       </div>
-
-      <div style="display:flex; gap:8px; justify-content:flex-end; margin-bottom:8px; flex-wrap:wrap;">
-        <button class="btn amber sm" onclick="autoSplitRank()">상위/하위 자동 표시 (중앙값 기준)</button>
-        <button class="btn sm" onclick="copyResults()">결과 텍스트 복사</button>
-      </div>
-
       <div style="overflow-x:auto;">
         <table>
           <thead>
             <tr>
-              <th>구분</th>
-              <th>이름 (구성원)</th>
-              <th>맞춘 개수</th>
-              <th>구간</th>
-              <th>팀 보너스 (+1)</th>
-              <th>선택 3 적용</th>
-              <th>승점 조정(수동)</th>
-              <th>최종 합계</th>
-              <th>삭제</th>
+              <th>구분</th><th>이름</th><th>맞춘 개수</th><th>보너스(+1)</th><th>선택 3</th><th>수동조정</th><th>합계</th><th>삭제</th>
             </tr>
           </thead>
           <tbody id="score-tbody"></tbody>
         </table>
       </div>
-
-      <!-- 양자택일 이후 3부 퀴즈(quiz.html) 이동 배너 -->
-      <div class="rule-box" style="margin-top:18px; margin-bottom:0; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
-        <div>
-          <strong>양자택일·정산 완료 후:</strong> 1부 결과는 <code>결과 텍스트 복사</code>로 백업한 뒤, 피날레 20문항 스피드 퀴즈로 넘어가세요.<br/>
-          <span class="muted">※ 현재 등록된 이름 목록이 <code>quiz.html</code> 드롭다운으로 자동 전달됩니다.</span>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn amber" onclick="copyResults()">1부 결과 복사</button>
-          <button class="btn primary" onclick="goToQuizPage()">양자택일 다음 → 3부 퀴즈 (quiz.html)</button>
-        </div>
-      </div>
     </section>
 
-    <!-- 정답 확인용 그림 -->
-    <section id="view-review" class="card hidden">
-      <div class="rule-box">채점 및 이의 제기 확인용 전체 그림입니다. (<code>01_memory.png</code>)</div>
-      <div class="img-wrap">
-        <img src="01_memory.png" alt="정답 확인용 그림" />
-      </div>
-    </section>
+    <!-- PPT 하단 네비게이션 -->
+    <footer class="ppt-footer" id="ppt-footer">
+      <button class="btn ghost" id="prev-slide-btn" onclick="prevSlide()">← 이전</button>
+      <div class="muted">키보드 ← / → 로도 슬라이드 이동 가능</div>
+      <button class="btn primary" id="next-slide-btn" onclick="nextSlide()">다음 →</button>
+    </footer>
   </div>
 
   <script>
-    const STORAGE_KEY = 'ess_memory_entries_v1';
-
+    const SLIDE_LABELS = ['등록 확인', '1. 선택 1', '2. 그림 관찰', '3. 퀴즈 풀기', '4. 점수판 & 선택 3'];
+    const ATT_KEY = 'ess_checkin_v1';
+    const ENT_KEY = 'ess_memory_entries_v1';
     const QUESTIONS = [
       { q: "서버실(Server Room) 검은 랙 앞에 서 있는 연구원은 총 몇 명인가요?", a: "2명 (만문, 수민)" },
       { q: "지구생태 실험실 하단 구석에 나란히 놓인 분리수거함(휴지통)은 몇 개인가요?", a: "3개" },
@@ -366,225 +360,171 @@
       { q: "세미나실 스크린 왼쪽 벽에 걸려 있는 시계는 원형인가요, 사각형인가요?", a: "원형" }
     ];
 
-    function defaultEntries() {
-      return [
-        { id: 1, type: 'team', name: '1팀 (예시)', members: '대표A / 팀원B / 팀원C', correct: 0, rank: '', bonus: false, choice3: 'none', manualAdj: 0 },
-        { id: 2, type: 'solo', name: '개인1 (예시)', members: '-', correct: 0, rank: '', bonus: false, choice3: 'none', manualAdj: 0 }
-      ];
-    }
-
-    function loadEntries() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return Array.isArray(saved) && saved.length > 0 ? saved : defaultEntries();
-      } catch {
-        return defaultEntries();
-      }
-    }
-
-    function saveEntries() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
-    }
-
-    let entries = loadEntries();
-    let nextId = entries.reduce((max, e) => Math.max(max, e.id || 0), 0) + 1;
-
-    let cur = 0;
-    let obsSec = 600, obsInterval = null;
-    let qSec = 60, qInterval = null;
+    let currentSlide = 0;
+    let attendees = JSON.parse(localStorage.getItem(ATT_KEY) || '[]');
+    let entries = JSON.parse(localStorage.getItem(ENT_KEY) || 'null') || [
+      { id: 1, type: 'team', name: '1팀 (예시)', members: '대표A / 팀원B / 팀원C', correct: 0, bonus: false, choice3: 'none', manualAdj: 0 }
+    ];
+    let nextId = entries.reduce((m, e) => Math.max(m, e.id || 0), 0) + 1;
+    let curQ = 0, obsSec = 600, obsInterval = null, qSec = 60, qInterval = null;
 
     function fmt(s) {
-      const m = String(Math.floor(s / 60)).padStart(2, '0');
-      const sec = String(s % 60).padStart(2, '0');
-      return `${m}:${sec}`;
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
     }
 
-    function switchMode(mode) {
-      ['setup', 'observe', 'quiz', 'score', 'review'].forEach(m => {
-        document.getElementById('view-' + m).classList.toggle('hidden', m !== mode);
-        document.getElementById('tab-' + m).classList.toggle('active', m === mode);
-      });
-      if (mode === 'quiz') renderQ();
-      if (mode === 'score') renderScoreTable();
-      if (mode === 'setup') renderSetupList();
+    function updateGateUI() {
+      const target = Math.max(1, Number(document.getElementById('target-count').value) || 25);
+      const pill = document.getElementById('reg-count-pill');
+      pill.textContent = `등록 ${attendees.length} / ${target}명`;
+
+      document.getElementById('attendee-chips').innerHTML = attendees
+        .map((n, i) => `<span class="chip">${n} <button class="btn red sm" style="padding:1px 6px;" onclick="removeAttendee(${i})">×</button></span>`)
+        .join('');
     }
 
-    function goToQuizPage() {
-      saveEntries();
-      const names = entries.map(e => e.name).filter(Boolean);
-      const query = names.length ? `?players=${encodeURIComponent(names.join(','))}` : '';
-      window.location.href = `quiz.html${query}`;
+    function registerAttendee() {
+      const input = document.getElementById('checkin-name');
+      const name = input.value.trim();
+      if (!name) return;
+      if (!attendees.includes(name)) attendees.push(name);
+      localStorage.setItem(ATT_KEY, JSON.stringify(attendees));
+      input.value = '';
+      updateGateUI();
     }
+    function removeAttendee(i) {
+      attendees.splice(i, 1);
+      localStorage.setItem(ATT_KEY, JSON.stringify(attendees));
+      updateGateUI();
+    }
+    function clearAttendees() {
+      attendees = [];
+      localStorage.setItem(ATT_KEY, '[]');
+      updateGateUI();
+    }
+
+    function goSlide(n) {
+      currentSlide = Math.max(0, Math.min(4, n));
+      for (let i = 0; i < 5; i++) {
+        document.getElementById('slide-' + i).classList.toggle('hidden', i !== currentSlide);
+      }
+      document.getElementById('slide-num').textContent = currentSlide;
+      document.getElementById('slide-label').textContent = SLIDE_LABELS[currentSlide];
+      document.getElementById('ppt-footer').classList.toggle('hidden', currentSlide === 0);
+      document.getElementById('prev-slide-btn').disabled = currentSlide <= 1;
+      document.getElementById('next-slide-btn').disabled = currentSlide >= 4;
+      if (currentSlide === 1) renderSetupList();
+      if (currentSlide === 3) renderQ();
+      if (currentSlide === 4) renderScoreTable();
+    }
+    function prevSlide() { goSlide(currentSlide - 1); }
+    function nextSlide() { goSlide(currentSlide + 1); }
+
+    document.addEventListener('keydown', e => {
+      if (['INPUT', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
 
     function toggleRegFields() {
-      const t = document.getElementById('reg-type').value;
-      document.getElementById('reg-members').classList.toggle('hidden', t === 'solo');
+      document.getElementById('reg-members').classList.toggle('hidden', document.getElementById('reg-type').value === 'solo');
     }
-
     function addEntry() {
       const type = document.getElementById('reg-type').value;
       const name = document.getElementById('reg-name').value.trim();
       const members = type === 'team' ? (document.getElementById('reg-members').value.trim() || '구성원 미입력') : '-';
-      if (!name) { alert('팀명 또는 참가자 이름을 입력해 주세요.'); return; }
-      entries.push({ id: nextId++, type, name, members, correct: 0, rank: '', bonus: false, choice3: 'none', manualAdj: 0 });
-      saveEntries();
+      if (!name) return;
+      entries.push({ id: nextId++, type, name, members, correct: 0, bonus: false, choice3: 'none', manualAdj: 0 });
+      localStorage.setItem(ENT_KEY, JSON.stringify(entries));
       document.getElementById('reg-name').value = '';
       document.getElementById('reg-members').value = '';
       renderSetupList();
-      renderScoreTable();
     }
-
     function removeEntry(id) {
       entries = entries.filter(e => e.id !== id);
-      saveEntries();
+      localStorage.setItem(ENT_KEY, JSON.stringify(entries));
       renderSetupList();
       renderScoreTable();
     }
-
     function renderSetupList() {
-      const box = document.getElementById('setup-list');
-      if (entries.length === 0) {
-        box.textContent = '등록된 팀/개인이 없습니다.';
-        return;
-      }
-      box.innerHTML = entries.map(e =>
-        `<span style="display:inline-flex;align-items:center;gap:6px;background:#0b1220;border:1px solid #334155;padding:6px 10px;border-radius:8px;margin:4px;">
-          <span class="badge ${e.type}">${e.type === 'team' ? '3인팀' : '개인'}</span>
-          <strong style="color:#f8fafc;">${e.name}</strong>
-          <button class="btn red sm" style="padding:2px 6px;" onclick="removeEntry(${e.id})">×</button>
-        </span>`
-      ).join('');
+      document.getElementById('setup-list').innerHTML = entries
+        .map(e => `<span class="chip"><strong>${e.name}</strong> (${e.type === 'team' ? '3인팀' : '개인'}) <button class="btn red sm" style="padding:1px 6px;" onclick="removeEntry(${e.id})">×</button></span>`)
+        .join('');
     }
-
-    function autoSplitRank() {
-      if (entries.length === 0) return;
-      const sorted = [...entries].map(e => Number(e.correct) || 0).sort((a, b) => b - a);
-      const mid = sorted[Math.floor((sorted.length - 1) / 2)];
-      entries.forEach(e => {
-        e.rank = (Number(e.correct) || 0) >= mid ? 'upper' : 'lower';
-      });
-      saveEntries();
-      renderScoreTable();
-    }
-
-    function getChoice3Summary(choice) {
-      if (choice === 'monopoly') return '독식(대표+5/팀원+1)';
-      if (choice === 'devote') return '헌신(대표+1/팀원+3)';
-      if (choice === 'sacrifice') return '희생(대표-3/팀원0)';
-      if (choice === 'scold') return '질책(대표0/팀원-2)';
-      return '-';
-    }
-
     function calcFinal(e) {
       return (Number(e.correct) || 0) + (e.bonus ? 1 : 0) + (Number(e.manualAdj) || 0);
     }
-
-    function updateEntry(id, field, value) {
-      const target = entries.find(e => e.id === id);
-      if (!target) return;
-      target[field] = value;
-      saveEntries();
+    function updateEntry(id, field, val) {
+      const t = entries.find(e => e.id === id);
+      if (!t) return;
+      t[field] = val;
+      localStorage.setItem(ENT_KEY, JSON.stringify(entries));
       renderScoreTable();
     }
-
-    function renderScoreTable() {
-      const tbody = document.getElementById('score-tbody');
-      tbody.innerHTML = entries.map(e => {
-        const rankBadge = e.rank === 'upper'
-          ? '<span class="badge upper">상위</span>'
-          : e.rank === 'lower'
-          ? '<span class="badge lower">하위</span>'
-          : '<span class="muted">-</span>';
-        return `
-          <tr>
-            <td><span class="badge ${e.type}">${e.type === 'team' ? '3인팀' : '개인'}</span></td>
-            <td style="text-align:left;">
-              <strong>${e.name}</strong><br/>
-              <span class="muted">${e.members}</span>
-            </td>
-            <td><input type="number" min="0" max="10" value="${e.correct}" onchange="updateEntry(${e.id}, 'correct', Number(this.value))" /></td>
-            <td>${rankBadge}</td>
-            <td>
-              <input type="checkbox" ${e.bonus ? 'checked' : ''} onchange="updateEntry(${e.id}, 'bonus', this.checked)" style="transform:scale(1.25);cursor:pointer;" />
-            </td>
-            <td>
-              <select onchange="updateEntry(${e.id}, 'choice3', this.value)">
-                <option value="none" ${e.choice3 === 'none' ? 'selected' : ''}>미선택</option>
-                <option value="monopoly" ${e.choice3 === 'monopoly' ? 'selected' : ''}>3-1 독식 (대표+5/팀원+1)</option>
-                <option value="devote" ${e.choice3 === 'devote' ? 'selected' : ''}>3-1 헌신 (대표+1/팀원+3)</option>
-                <option value="sacrifice" ${e.choice3 === 'sacrifice' ? 'selected' : ''}>3-2 희생 (대표-3/팀원0)</option>
-                <option value="scold" ${e.choice3 === 'scold' ? 'selected' : ''}>3-2 질책 (대표0/팀원-2)</option>
-              </select>
-            </td>
-            <td><input type="number" value="${e.manualAdj}" onchange="updateEntry(${e.id}, 'manualAdj', Number(this.value))" /></td>
-            <td class="score-final">${calcFinal(e)}</td>
-            <td><button class="btn red sm" onclick="removeEntry(${e.id})">삭제</button></td>
-          </tr>
-        `;
-      }).join('');
+    function autoSplitRank() {
+      renderScoreTable();
     }
-
+    function renderScoreTable() {
+      document.getElementById('score-tbody').innerHTML = entries.map(e => `
+        <tr>
+          <td>${e.type === 'team' ? '3인팀' : '개인'}</td>
+          <td><strong>${e.name}</strong></td>
+          <td><input type="number" min="0" max="10" value="${e.correct}" onchange="updateEntry(${e.id},'correct',Number(this.value))" /></td>
+          <td><input type="checkbox" ${e.bonus ? 'checked' : ''} onchange="updateEntry(${e.id},'bonus',this.checked)" /></td>
+          <td>
+            <select onchange="updateEntry(${e.id},'choice3',this.value)">
+              <option value="none" ${e.choice3 === 'none' ? 'selected' : ''}>미선택</option>
+              <option value="monopoly" ${e.choice3 === 'monopoly' ? 'selected' : ''}>3-1 독식</option>
+              <option value="devote" ${e.choice3 === 'devote' ? 'selected' : ''}>3-1 헌신</option>
+              <option value="sacrifice" ${e.choice3 === 'sacrifice' ? 'selected' : ''}>3-2 희생</option>
+              <option value="scold" ${e.choice3 === 'scold' ? 'selected' : ''}>3-2 질책</option>
+            </select>
+          </td>
+          <td><input type="number" value="${e.manualAdj}" onchange="updateEntry(${e.id},'manualAdj',Number(this.value))" /></td>
+          <td class="score-final">${calcFinal(e)}</td>
+          <td><button class="btn red sm" onclick="removeEntry(${e.id})">삭제</button></td>
+        </tr>
+      `).join('');
+    }
     function copyResults() {
-      const lines = entries.map(e =>
-        `[${e.type === 'team' ? '3인팀' : '개인'}] ${e.name} | 맞춘개수:${e.correct} | 보너스:${e.bonus ? '+1' : '0'} | 선택3:${getChoice3Summary(e.choice3)} | 수동조정:${e.manualAdj} | 합계:${calcFinal(e)}`
-      );
-      navigator.clipboard.writeText(lines.join('\n')).then(() => {
-        alert('결과가 클립보드에 복사되었습니다!');
-      });
+      const text = entries.map(e => `${e.name}: ${calcFinal(e)}점 (맞춘 ${e.correct}, 보너스 ${e.bonus ? 1 : 0}, 조정 ${e.manualAdj})`).join('\n');
+      navigator.clipboard.writeText(text).then(() => alert('1부 결과가 복사되었습니다.'));
+    }
+    function goToQuizPage() {
+      const names = entries.map(e => e.name).filter(Boolean);
+      window.location.href = `quiz.html${names.length ? `?players=${encodeURIComponent(names.join(','))}` : ''}`;
     }
 
     function startObsTimer() {
       if (obsInterval) return;
       obsInterval = setInterval(() => {
-        if (obsSec > 0) {
-          obsSec--;
-          document.getElementById('obs-timer').textContent = fmt(obsSec);
-        } else {
-          clearInterval(obsInterval);
-          obsInterval = null;
-          alert('10분 관찰 시간이 종료되었습니다!');
-        }
+        if (obsSec > 0) { obsSec--; document.getElementById('obs-timer').textContent = fmt(obsSec); }
+        else { clearInterval(obsInterval); obsInterval = null; alert('10분 관찰 종료!'); }
       }, 1000);
     }
     function pauseObsTimer() { clearInterval(obsInterval); obsInterval = null; }
-    function resetObsTimer() {
-      pauseObsTimer();
-      obsSec = 600;
-      document.getElementById('obs-timer').textContent = fmt(obsSec);
-    }
+    function resetObsTimer() { pauseObsTimer(); obsSec = 600; document.getElementById('obs-timer').textContent = fmt(obsSec); }
 
     function renderQ() {
-      document.getElementById('q-progress').textContent = `Q${cur + 1} / ${QUESTIONS.length}`;
-      document.getElementById('q-text').textContent = QUESTIONS[cur].q;
-      document.getElementById('q-answer').textContent = QUESTIONS[cur].a;
+      document.getElementById('q-progress').textContent = `Q${curQ + 1} / ${QUESTIONS.length}`;
+      document.getElementById('q-text').textContent = QUESTIONS[curQ].q;
+      document.getElementById('q-answer').textContent = QUESTIONS[curQ].a;
       document.getElementById('answer-box').classList.add('hidden');
       resetQTimer();
     }
     function toggleAnswer() { document.getElementById('answer-box').classList.toggle('hidden'); }
-    function prevQ() { if (cur > 0) { cur--; renderQ(); } }
-    function nextQ() { if (cur < QUESTIONS.length - 1) { cur++; renderQ(); } }
-
+    function prevQ() { if (curQ > 0) { curQ--; renderQ(); } }
+    function nextQ() { if (curQ < QUESTIONS.length - 1) { curQ++; renderQ(); } }
     function startQTimer() {
       if (qInterval) return;
       qInterval = setInterval(() => {
-        if (qSec > 0) {
-          qSec--;
-          document.getElementById('q-timer').textContent = fmt(qSec);
-        } else {
-          clearInterval(qInterval);
-          qInterval = null;
-        }
+        if (qSec > 0) { qSec--; document.getElementById('q-timer').textContent = fmt(qSec); }
+        else { clearInterval(qInterval); qInterval = null; }
       }, 1000);
     }
-    function resetQTimer() {
-      clearInterval(qInterval);
-      qInterval = null;
-      qSec = 60;
-      document.getElementById('q-timer').textContent = fmt(qSec);
-    }
+    function resetQTimer() { clearInterval(qInterval); qInterval = null; qSec = 60; document.getElementById('q-timer').textContent = fmt(qSec); }
 
-    renderSetupList();
-    renderScoreTable();
+    updateGateUI();
+    goSlide(0);
   </script>
 </body>
 </html>
