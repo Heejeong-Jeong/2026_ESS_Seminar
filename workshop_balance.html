@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>지구시스템과학 융합연구 세미나 | Interdisciplinary Seminar on Earth System Science</title>
+  <style>
+    :root {
+      --bg: #080d1a;
+      --panel: #101930;
+      --panel-2: #172342;
+      --text: #eef4ff;
+      --muted: #98a8cc;
+      --eco: #10b981;
+      --sat: #38bdf8;
+      --gold: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: radial-gradient(circle at top right, rgba(56,189,248,0.12), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(16,185,129,0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+      padding: 12px 20px; background: rgba(16,25,48,0.92); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(8px);
+    }
+    .brand { display: flex; flex-direction: column; }
+    .brand strong { font-size: 16px; }
+    .brand span { font-size: 11px; color: var(--muted); letter-spacing: 0.2px; }
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 9px; padding: 8px 13px; font-size: 14px; cursor: pointer;
+    }
+    button:hover { filter: brightness(1.12); }
+    button.active { background: #2563eb; border-color: #60a5fa; }
+    button.primary { background: linear-gradient(135deg, var(--eco), #059669); border: none; font-weight: 700; color: #04130d; }
+    button.warn { background: rgba(245,158,11,0.2); border-color: var(--gold); }
+    button.danger { background: rgba(239,68,68,0.2); border-color: var(--danger); }
+
+    main { max-width: 1240px; margin: 0 auto; padding: 22px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; margin-bottom: 18px;
+    }
+    .hero {
+      text-align: center; padding: 52px 24px;
+      background: linear-gradient(160deg, rgba(16,185,129,0.12), rgba(56,189,248,0.12));
+    }
+    .hero h2 { font-size: 34px; margin: 12px 0 6px; letter-spacing: -0.5px; }
+    .hero .subtitle-en { font-size: 17px; color: var(--sat); font-weight: 500; margin: 0 0 22px; letter-spacing: 0.4px; }
+    .pill-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+    .pill { padding: 4px 12px; border-radius: 999px; font-size: 13px; background: rgba(255,255,255,0.08); border: 1px solid var(--border); }
+    .grid-2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 960px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    input, select {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 9px; padding: 10px 13px; font-size: 14px;
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+    .hidden { display: none; }
+
+    .q-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin: 12px 0; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    @media (max-width: 640px) { .choices { grid-template-columns: 1fr; } }
+    .choice {
+      text-align: left; padding: 16px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--panel-2);
+    }
+    .choice.a { border-left: 5px solid var(--eco); }
+    .choice.b { border-left: 5px solid var(--sat); }
+    .choice.selected { outline: 3px solid var(--gold); }
+
+    .meter { height: 26px; border-radius: 999px; overflow: hidden; display: flex; background: #050811; border: 1px solid var(--border); margin: 10px 0; }
+    .meter-a { background: var(--eco); transition: width 0.35s ease; }
+    .meter-b { background: var(--sat); transition: width 0.35s ease; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); }
+    .score-pill { display: inline-block; min-width: 48px; text-align: center; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.09); font-weight: 700; }
+    .log-box { max-height: 220px; overflow: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 13px; }
+    .log-item { padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.08); }
+    .podium-1 { border-color: var(--gold) !important; box-shadow: 0 0 0 1px rgba(245,158,11,0.35); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <strong>지구시스템과학 융합연구 세미나</strong>
+      <span>Interdisciplinary Seminar on Earth System Science</span>
+    </div>
+    <div class="nav-tabs">
+      <button id="tabIntro" class="active" onclick="go('intro')">인트로</button>
+      <button id="tabGame" onclick="go('game')">양자택일 투표</button>
+      <button id="tabMini" onclick="go('mini')">미니게임 4종</button>
+      <button id="tabHost" onclick="go('host')">진행자·점수 반영</button>
+      <button id="tabFinal" onclick="go('final')">개인전 순위</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 0. 인트로 화면 -->
+    <section id="viewIntro">
+      <div class="card hero">
+        <div class="pill-row">
+          <span class="pill">개인전 기본 (팀 구성은 게임별 유동 운영)</span>
+          <span class="pill">양자택일 + 미니게임 4종</span>
+        </div>
+        <h2>지구시스템과학 융합연구 세미나</h2>
+        <p class="subtitle-en">Interdisciplinary Seminar on Earth System Science</p>
+        <p class="muted" style="max-width:600px; margin:0 auto 24px; font-size:15px;">
+          고정 조 없이 각자 이름으로 입장해 참여합니다. 양자택일 투표와 미니게임 점수를 누적해
+          최종 개인전 순위를 가립니다.
+        </p>
+
+        <div class="row" style="justify-content:center; margin-bottom:24px;">
+          <input id="introNick" type="text" placeholder="이름 입력 (예: 김지구)" style="min-width:230px;" />
+          <button class="primary" onclick="startFromIntro()" style="padding:11px 24px; font-size:15px;">시작하기 →</button>
+        </div>
+
+        <div class="grid-3" style="text-align:left;">
+          <div class="card" style="margin:0;">
+            <strong>1. 개인 입장 · 자유 참여</strong>
+            <p class="muted" style="margin:6px 0 0;">1조·2조 고정 없이 각자 이름으로 투표하고 점수를 쌓습니다.</p>
+          </div>
+          <div class="card" style="margin:0;">
+            <strong>2. 미니게임 4종 수동 반영</strong>
+            <p class="muted" style="margin:6px 0 0;">소수파 베팅 · 픽셀 클로즈업 · 노-라벨 그래프 · 1분 초록 변명 점수 부여.</p>
+          </div>
+          <div class="card" style="margin:0;">
+            <strong>3. 실시간 개인전 순위</strong>
+            <p class="muted" style="margin:6px 0 0;">라운드 종료 정산과 보너스 점수가 즉시 개인 리더보드에 반영됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. 양자택일 개인 투표 화면 -->
+    <section id="viewGame" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <div class="row" style="justify-content:space-between;">
+            <h2 style="margin:0;">양자택일 라운드</h2>
+            <span id="gameBadge" class="pill">R1 / 10</span>
+          </div>
+          <div class="q-box">
+            <div class="muted" id="gRuleNote">룰: 기본 워밍업</div>
+            <div id="gPrompt" style="font-size:21px; font-weight:800; margin-top:4px;"></div>
+            <div class="choices">
+              <button id="gBtnA" class="choice a" onclick="playerVote('A')"><strong>A.</strong> <span id="gChoiceA"></span></button>
+              <button id="gBtnB" class="choice b" onclick="playerVote('B')"><strong>B.</strong> <span id="gChoiceB"></span></button>
+            </div>
+          </div>
+          <div class="meter">
+            <div id="gMeterA" class="meter-a" style="width:50%"></div>
+            <div id="gMeterB" class="meter-b" style="width:50%"></div>
+          </div>
+          <div class="row" style="justify-content:space-between;">
+            <span id="gSummary" class="muted"></span>
+            <span id="gMyStatus" class="muted"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 style="margin:0 0 10px;">현재 개인전 TOP</h2>
+          <table>
+            <thead><tr><th>순위</th><th>이름</th><th>이번 선택</th><th>점수</th></tr></thead>
+            <tbody id="gameRankBody"></tbody>
+          </table>
+          <div class="row" style="margin-top:14px;">
+            <button onclick="go('mini')">미니게임 4종 보기</button>
+            <button class="primary" onclick="go('final')">전체 개인전 순위</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 미니게임 4종 화면 -->
+    <section id="viewMini" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. 소수파 비율 베팅</h3>
+          <p class="muted">예상 투표 비율(예: 60:40)을 예측하고 오차가 적은 참가자에게 가산점.</p>
+          <button onclick="quickMiniGo('미니게임 1: 소수파 비율 베팅')">진행자 점수판에서 반영</button>
+        </div>
+        <div class="card">
+          <h3>2. 픽셀 · 클로즈업 줌아웃</h3>
+          <p class="muted">위성 격자·생태 현장 극단 클로즈업을 3단계로 축소하며 맞추기.</p>
+          <button onclick="quickMiniGo('미니게임 2: 픽셀·클로즈업')">진행자 점수판에서 반영</button>
+        </div>
+        <div class="card">
+          <h3>3. 노-라벨 그래프 해석 배틀</h3>
+          <p class="muted">축 라벨 없는 곡선·반례를 보고 설득력 있는 메커니즘 해석에 가산점.</p>
+          <button onclick="quickMiniGo('미니게임 3: 노-라벨 그래프')">진행자 점수판에서 반영</button>
+        </div>
+        <div class="card">
+          <h3>4. 1분 초록 변명</h3>
+          <p class="muted">가장 황당한 선택지를 학술 발표 톤으로 1분 방어.</p>
+          <button onclick="quickMiniGo('미니게임 4: 1분 초록 변명')">진행자 점수판에서 반영</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 진행자·점수 반영 화면 -->
+    <section id="viewHost" class="hidden">
+      <div class="grid-2">
+        <div>
+          <div class="card">
+            <h2 style="margin:0 0 10px;">라운드 제어 & 개인 정산</h2>
+            <div class="row" style="margin-bottom:10px;">
+              <select id="hostQSelect" onchange="changeQ(this.value)" style="flex:1;"></select>
+              <button onclick="stepQ(-1)">이전</button>
+              <button onclick="stepQ(1)">다음</button>
+            </div>
+            <div class="row">
+              <button class="primary" onclick="settleRound()">라운드 종료 & 개인 점수 반영</button>
+              <button class="warn" onclick="undoLast()">직전 반영 취소(Undo)</button>
+              <button class="danger" onclick="resetAll()">전체 초기화</button>
+            </div>
+            <div class="muted" style="margin-top:8px;">
+              기본 정산: 다수결 선택자 +1점, 박빙(차이 ≤ 20%p) 시 투표자 전원 추가 +1점.
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 style="margin:0 0 10px;">개인별 점수 수동 추가 (미니게임/보너스)</h2>
+            <div class="row" style="margin-bottom:10px;">
+              <select id="scoreSource" style="flex:1;">
+                <option value="미니게임 1: 소수파 비율 베팅">미니게임 1: 소수파 비율 베팅</option>
+                <option value="미니게임 2: 픽셀·클로즈업">미니게임 2: 픽셀·클로즈업</option>
+                <option value="미니게임 3: 노-라벨 그래프">미니게임 3: 노-라벨 그래프</option>
+                <option value="미니게임 4: 1분 초록 변명">미니게임 4: 1분 초록 변명</option>
+                <option value="라운드 보너스">라운드 보너스</option>
+                <option value="사회자 픽">사회자 픽</option>
+              </select>
+            </div>
+            <div class="row" style="margin-bottom:12px;">
+              <input id="newPlayerName" type="text" placeholder="참가자 이름 직접 추가" style="flex:1;" />
+              <button onclick="addPlayer()">등록</button>
+            </div>
+            <div id="hostPlayerControls"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2 style="margin:0 0 10px;">점수 반영 로그</h2>
+            <div id="logBox" class="log-box"></div>
+          </div>
+          <div class="card">
+            <h2 style="margin:0 0 10px;">QR / 접속 안내</h2>
+            <input id="shareUrl" type="text" readonly style="width:100%; margin-bottom:8px;" />
+            <div class="muted">실제 다중 기기(25명 폰) 실시간 동기화는 Firebase/Supabase 연결 시 활성화됩니다.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 최종 개인전 리더보드 -->
+    <section id="viewFinal" class="hidden">
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <div>
+            <h2 style="margin:0;">최종 개인전 리더보드</h2>
+            <div class="muted">양자택일 라운드 정산 + 미니게임 + 보너스 점수 합산</div>
+          </div>
+          <span id="leaderBadge" class="pill">집계 중</span>
+        </div>
+        <table style="margin-top:14px;">
+          <thead>
+            <tr><th>순위</th><th>이름</th><th>누적 점수</th></tr>
+          </thead>
+          <tbody id="finalBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const KEY = "es_seminar_solo_v1";
+    const QUESTIONS = [
+      { prompt: "1. 현장 조사 중 거머리·진드기 떼 vs 전처리 중 하드 날아가 3일 재작업", a: "거머리·진드기 떼", b: "하드 3일 재작업", rule: "기본 워밍업" },
+      { prompt: "2. 구름 낀 날 위성 패스 통째로 날림 vs 폭우 속 야외 센서 회수", a: "위성 패스 손실", b: "폭우 속 센서 회수", rule: "블라인드 투표" },
+      { prompt: "3. 평생 지상 플롯만 vs 평생 위성 픽셀만", a: "지상 플롯만", b: "위성 픽셀만", rule: "소수파 반론 보너스" },
+      { prompt: "4. 초고해상도(cm급) 연 1회 vs 30m급 매일 관측", a: "cm급 연 1회", b: "30m급 매일", rule: "비율 힌트 라운드" },
+      { prompt: "5. 불확실성 크게 그린 정직한 그림 vs 평균선만 깔끔한 그림", a: "정직한 불확실성", b: "깔끔한 평균선", rule: "교수·박사 촌평" },
+      { prompt: "6. p < 0.01 유의미하지만 해석 애매 vs 현장 감각 확실·표본 부족", a: "p < 0.01 모형", b: "현장 감각 직관", rule: "해석 토론 라운드" },
+      { prompt: "7. 오탐(FP) 늘어도 안 놓침 vs 미탐(FN) 늘어도 오경보 없음", a: "고재현(FP 허용)", b: "고정밀(FN 허용)", rule: "정보전 라운드" },
+      { prompt: "8. 내 데이터셋 오픈소스 공개 vs 내 아이디어 남의 논문 선출판", a: "데이터셋 공개", b: "아이디어 선출판", rule: "더블 다운" },
+      { prompt: "9. 지도교수·선배와 10년 같은 조 vs 완전 타분야 이직(연봉 2배)", a: "10년 같은 조", b: "타분야 이직", rule: "비공개 투표" },
+      { prompt: "10. 양자택일 100문제 더 하기 vs 지금 당장 퀴즈 10문제 풀기", a: "양자택일 100문제", b: "퀴즈 10문제", rule: "최종 역전" }
+    ];
+
+    function initState() {
+      return {
+        qIndex: 0,
+        me: "",
+        players: [],
+        votes: {}, // playerName -> 'A' | 'B'
+        logs: []
+      };
+    }
+
+    let state = loadState();
+    const bc = ("BroadcastChannel" in window) ? new BroadcastChannel("es_seminar_solo_sync") : null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        return raw ? { ...initState(), ...JSON.parse(raw) } : initState();
+      } catch { return initState(); }
+    }
+    function saveState() {
+      localStorage.setItem(KEY, JSON.stringify(state));
+      if (bc) bc.postMessage(state);
+      render();
+    }
+    if (bc) bc.onmessage = (e) => { state = { ...initState(), ...e.data }; render(); };
+
+    function go(view) {
+      ["intro", "game", "mini", "host", "final"].forEach(v => {
+        document.getElementById("view" + v[0].toUpperCase() + v.slice(1)).classList.toggle("hidden", v !== view);
+        document.getElementById("tab" + v[0].toUpperCase() + v.slice(1)).classList.toggle("active", v === view);
+      });
+      render();
+    }
+
+    function ensurePlayer(name) {
+      if (!name) return null;
+      let p = state.players.find(x => x.name === name);
+      if (!p) {
+        p = { id: "p_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), name, score: 0 };
+        state.players.push(p);
+      }
+      return p;
+    }
+
+    function startFromIntro() {
+      const name = (document.getElementById("introNick").value || "").trim();
+      if (!name) {
+        alert("참여할 이름을 입력해 주세요.");
+        document.getElementById("introNick").focus();
+        return;
+      }
+      state.me = name;
+      ensurePlayer(name);
+      saveState();
+      go("game");
+    }
+
+    function playerVote(choice) {
+      if (!state.me) {
+        alert("먼저 인트로에서 이름을 입력해 주세요.");
+        return go("intro");
+      }
+      ensurePlayer(state.me);
+      state.votes[state.me] = choice;
+      saveState();
+    }
+
+    function changeQ(v) { state.qIndex = Number(v); saveState(); }
+    function stepQ(d) { state.qIndex = (state.qIndex + d + QUESTIONS.length) % QUESTIONS.length; saveState(); }
+
+    function settleRound() {
+      let a = 0, b = 0;
+      Object.values(state.votes).forEach(v => { if (v === "A") a++; if (v === "B") b++; });
+      const total = a + b;
+      if (!total) return alert("반영할 투표가 없습니다.");
+      const prevScores = {};
+      state.players.forEach(p => { prevScores[p.id] = p.score; });
+
+      const maj = a > b ? "A" : b > a ? "B" : null;
+      const close = Math.abs(a - b) / total <= 0.2;
+      let awarded = 0;
+      state.players.forEach(p => {
+        const v = state.votes[p.name];
+        if (!v) return;
+        let d = 0;
+        if (maj && v === maj) d += 1;
+        if (close) d += 1;
+        if (d > 0) { p.score += d; awarded++; }
+      });
+
+      state.logs.unshift({
+        kind: "round",
+        prevScores,
+        title: `R${state.qIndex + 1} 정산 (${total}명 투표: A ${a} / B ${b})`,
+        detail: `${awarded}명에게 점수 반영${close ? " (박빙 보너스 포함)" : ""}`
+      });
+      state.votes = {};
+      saveState();
+    }
+
+    function addPlayer() {
+      const name = (document.getElementById("newPlayerName").value || "").trim();
+      if (!name) return;
+      ensurePlayer(name);
+      document.getElementById("newPlayerName").value = "";
+      saveState();
+    }
+
+    function adjustScore(id, d) {
+      const p = state.players.find(x => x.id === id);
+      if (!p) return;
+      const src = document.getElementById("scoreSource").value;
+      const prevScore = p.score;
+      p.score += d;
+      state.logs.unshift({
+        kind: "manual",
+        pid: id,
+        prevScore,
+        title: `[${src}] ${p.name} ${d >= 0 ? "+" : ""}${d}점`,
+        detail: `누적 ${p.score}점`
+      });
+      saveState();
+    }
+
+    function undoLast() {
+      const last = state.logs.shift();
+      if (!last) return;
+      if (last.kind === "round") {
+        state.players.forEach(p => {
+          if (last.prevScores[p.id] !== undefined) p.score = last.prevScores[p.id];
+        });
+      } else if (last.kind === "manual") {
+        const p = state.players.find(x => x.id === last.pid);
+        if (p) p.score = last.prevScore;
+      }
+      saveState();
+    }
+
+    function quickMiniGo(label) {
+      document.getElementById("scoreSource").value = label;
+      go("host");
+    }
+
+    function resetAll() {
+      if (!confirm("모든 참가자 점수, 투표, 로그를 초기화할까요?")) return;
+      state = initState();
+      saveState();
+    }
+
+    function render() {
+      const q = QUESTIONS[state.qIndex];
+      let a = 0, b = 0;
+      Object.values(state.votes).forEach(v => { if (v === "A") a++; if (v === "B") b++; });
+      const total = a + b;
+      const pctA = total ? Math.round((a / total) * 100) : 50;
+      const pctB = total ? 100 - pctA : 50;
+
+      document.getElementById("gameBadge").textContent = `R${state.qIndex + 1} / ${QUESTIONS.length}`;
+      document.getElementById("gRuleNote").textContent = `룰: ${q.rule}`;
+      document.getElementById("gPrompt").textContent = q.prompt;
+      document.getElementById("gChoiceA").textContent = q.a;
+      document.getElementById("gChoiceB").textContent = q.b;
+      document.getElementById("gMeterA").style.width = pctA + "%";
+      document.getElementById("gMeterB").style.width = pctB + "%";
+      document.getElementById("gSummary").textContent = `총 ${total}명 투표 (A ${a} : B ${b})`;
+
+      const myPick = state.me ? state.votes[state.me] : null;
+      document.getElementById("gMyStatus").textContent = state.me
+        ? `${state.me} · 선택: ${myPick || "투표 전"}`
+        : "인트로에서 이름을 입력해 주세요";
+      document.getElementById("gBtnA").classList.toggle("selected", myPick === "A");
+      document.getElementById("gBtnB").classList.toggle("selected", myPick === "B");
+
+      const sel = document.getElementById("hostQSelect");
+      if (sel.options.length !== QUESTIONS.length) {
+        sel.innerHTML = QUESTIONS.map((x, i) => `<option value="${i}">${x.prompt}</option>`).join("");
+      }
+      sel.value = String(state.qIndex);
+
+      const ranked = [...state.players].sort((x, y) => y.score - x.score);
+      document.getElementById("gameRankBody").innerHTML = ranked.length
+        ? ranked.slice(0, 8).map((p, i) => `
+          <tr>
+            <td>${i + 1}위</td>
+            <td><strong>${p.name}</strong></td>
+            <td>${state.votes[p.name] || "-"}</td>
+            <td><span class="score-pill">${p.score}</span></td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="4" class="muted">아직 입장한 참가자가 없습니다.</td></tr>`;
+
+      document.getElementById("hostPlayerControls").innerHTML = state.players.length
+        ? state.players.map(p => `
+          <div class="row" style="justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--border);">
+            <strong>${p.name}</strong>
+            <div class="row">
+              <span class="score-pill">${p.score}점</span>
+              <button onclick="adjustScore('${p.id}', -1)">-1</button>
+              <button onclick="adjustScore('${p.id}', 1)">+1</button>
+              <button onclick="adjustScore('${p.id}', 2)">+2</button>
+              <button onclick="adjustScore('${p.id}', 3)">+3</button>
+            </div>
+          </div>
+        `).join("")
+        : `<div class="muted">인트로에서 입장하거나 위에서 이름을 직접 등록하세요.</div>`;
+
+      document.getElementById("leaderBadge").textContent = ranked.length
+        ? `현재 1위: ${ranked[0].name} (${ranked[0].score}점)`
+        : "참가자 대기 중";
+
+      document.getElementById("finalBody").innerHTML = ranked.length
+        ? ranked.map((p, i) => `
+          <tr class="${i === 0 ? "podium-1" : ""}">
+            <td><strong>${i + 1}위</strong></td>
+            <td>${p.name}</td>
+            <td><span class="score-pill">${p.score}점</span></td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="3" class="muted">아직 기록이 없습니다.</td></tr>`;
+
+      document.getElementById("logBox").innerHTML = state.logs.length
+        ? state.logs.map(l => `<div class="log-item"><strong>${l.title}</strong><div class="muted">${l.detail}</div></div>`).join("")
+        : `<div class="muted">반영 기록이 없습니다.</div>`;
+
+      document.getElementById("shareUrl").value = `${location.origin}${location.pathname}`;
+    }
+
+    render();
+  </script>
+</body>
+</html>
