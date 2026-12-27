@@ -36,7 +36,16 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
+    }
+    .error-banner {
+      background: rgba(244, 63, 94, 0.16);
+      border: 1px solid var(--red);
+      color: #fecdd3;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
     }
     .top-bar {
       display: flex;
@@ -78,6 +87,7 @@
     }
     .pill.ok { background: rgba(16, 185, 129, 0.18); color: var(--green); }
     .pill.warn { background: rgba(245, 158, 11, 0.2); color: var(--amber); }
+    .pill.err { background: rgba(244, 63, 94, 0.2); color: #fda4af; }
 
     .btn {
       background: #334155;
@@ -223,13 +233,18 @@
       font-size: 0.82rem;
     }
   </style>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 </head>
 <body>
   <div class="stage">
+    <div class="error-banner hidden" id="error-banner"></div>
+
     <div class="top-bar">
       <div>
         <strong>지구시스템과학 융합연구 세미나</strong>
-        <span class="pill" id="sync-pill">로컬 모드</span>
+        <span class="pill" id="sync-pill">연결 대기 중</span>
+        <span class="pill ok" id="online-pill">접속 0명</span>
       </div>
       <div class="slide-indicator">
         슬라이드 <span id="slide-num">0</span> / 4 · <span id="slide-label">인트로</span>
@@ -365,9 +380,12 @@
   </div>
 
   <script>
-    // Firebase Realtime Database URL을 넣으면 실시간 동기화가 활성화됩니다.
-    // 예: 'https://your-project-default-rtdb.firebaseio.com'
-    const DB_URL = '';
+    // Firebase 웹 앱 설정을 채워주세요.
+    const FIREBASE_CONFIG = {
+      apiKey: '',
+      databaseURL: '', // 예: 'https://your-project-default-rtdb.firebaseio.com'
+      projectId: ''
+    };
     const ROOM = 'ess2026';
     const HOST_CODE = '1234';
 
@@ -385,9 +403,11 @@
       { q: "세미나실 스크린 왼쪽 벽에 걸려 있는 시계는 원형인가요, 사각형인가요?", a: "원형" }
     ];
 
-    const voterId = localStorage.getItem('ess_voter_id') || ('v_' + Math.random().toString(36).slice(2, 10));
-    localStorage.setItem('ess_voter_id', voterId);
+    const sessionId = localStorage.getItem('ess_session_id') || ('s_' + Math.random().toString(36).slice(2, 10));
+    localStorage.setItem('ess_session_id', sessionId);
 
+    let db = null;
+    let roomRef = null;
     let playerName = localStorage.getItem('ess_player_name') || '';
     let isHostUnlocked = false;
     let currentSlide = 0;
@@ -395,8 +415,18 @@
     let myVote = Number(localStorage.getItem('ess_my_vote') || 0);
     let playersMap = JSON.parse(localStorage.getItem('ess_local_players') || '{}');
     let votesMap = JSON.parse(localStorage.getItem('ess_local_votes') || '{}');
+    let presenceMap = {};
 
     let curQ = 0, obsSec = 600, obsInterval = null, qSec = 60, qInterval = null;
+
+    function showError(msg) {
+      const el = document.getElementById('error-banner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+    function clearError() {
+      document.getElementById('error-banner').classList.add('hidden');
+    }
 
     function fmt(s) {
       return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -443,25 +473,14 @@
       updateHostUI();
     }
 
-    async function savePlayerName() {
-      const val = document.getElementById('player-name-input').value.trim();
-      if (!val) {
-        alert('이름을 입력해 주세요.');
-        return;
-      }
-      playerName = val;
-      localStorage.setItem('ess_player_name', playerName);
-      playersMap[voterId] = playerName;
-      localStorage.setItem('ess_local_players', JSON.stringify(playersMap));
-      renderRosterUI();
-
-      if (DB_URL) {
-        await fetch(`${DB_URL}/rooms/${ROOM}/players/${voterId}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(playerName)
-        });
-      }
+    function renderOnlineUI() {
+      const now = Date.now();
+      const activeCount = Object.values(presenceMap || {}).filter(v => {
+        if (!v) return false;
+        if (typeof v === 'object' && v.lastSeen) return now - v.lastSeen < 25000;
+        return true;
+      }).length;
+      document.getElementById('online-pill').textContent = `접속 ${activeCount}명`;
     }
 
     function renderRosterUI() {
@@ -476,47 +495,54 @@
         : '<span class="muted">아직 등록된 참가자가 없습니다.</span>';
     }
 
-    async function patchRemoteState(patch) {
-      if (!DB_URL) return;
-      await fetch(`${DB_URL}/rooms/${ROOM}/state.json`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(patch)
-      });
+    function savePlayerName() {
+      const val = document.getElementById('player-name-input').value.trim();
+      if (!val) { alert('이름을 입력해 주세요.'); return; }
+      playerName = val;
+      localStorage.setItem('ess_player_name', playerName);
+      playersMap[sessionId] = playerName;
+      localStorage.setItem('ess_local_players', JSON.stringify(playersMap));
+      renderRosterUI();
+
+      if (roomRef) {
+        roomRef.child(`players/${sessionId}`).set(playerName).catch(e => showError('이름 저장 오류: ' + e.message));
+        roomRef.child(`presence/${sessionId}/name`).set(playerName).catch(() => {});
+      }
     }
 
-    async function hostGoSlide(n) {
+    function hostGoSlide(n) {
       if (!isHostUnlocked) return;
       applySlideUI(n);
-      await patchRemoteState({ slide: n });
+      if (roomRef) {
+        roomRef.child('state').update({ slide: n }).catch(e => showError('슬라이드 동기화 오류: ' + e.message));
+      }
     }
     function hostPrevSlide() { hostGoSlide(currentSlide - 1); }
     function hostNextSlide() { hostGoSlide(currentSlide + 1); }
 
-    async function submitVote(choice) {
+    function submitVote(choice) {
       myVote = choice;
       localStorage.setItem('ess_my_vote', String(choice));
-      votesMap[voterId] = { name: playerName || '익명', choice };
+      votesMap[sessionId] = { name: playerName || '익명', choice };
       localStorage.setItem('ess_local_votes', JSON.stringify(votesMap));
       renderVoteUI();
 
-      if (DB_URL) {
-        await fetch(`${DB_URL}/rooms/${ROOM}/votes/${voterId}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: playerName || '익명', choice })
-        });
+      if (roomRef) {
+        roomRef.child(`votes/${sessionId}`).set({ name: playerName || '익명', choice })
+          .catch(e => showError('투표 저장 오류: ' + e.message));
       }
     }
 
-    async function hostToggleReveal() {
+    function hostToggleReveal() {
       if (!isHostUnlocked) return;
       revealVotes = !revealVotes;
       renderVoteUI();
-      await patchRemoteState({ reveal: revealVotes });
+      if (roomRef) {
+        roomRef.child('state').update({ reveal: revealVotes }).catch(e => showError('공개 상태 오류: ' + e.message));
+      }
     }
 
-    async function hostResetVotes() {
+    function hostResetVotes() {
       if (!isHostUnlocked) return;
       votesMap = {};
       myVote = 0;
@@ -524,9 +550,9 @@
       localStorage.removeItem('ess_my_vote');
       localStorage.setItem('ess_local_votes', '{}');
       renderVoteUI();
-      if (DB_URL) {
-        await fetch(`${DB_URL}/rooms/${ROOM}/votes.json`, { method: 'DELETE' });
-        await patchRemoteState({ reveal: false });
+      if (roomRef) {
+        roomRef.child('votes').remove().catch(() => {});
+        roomRef.child('state').update({ reveal: false }).catch(() => {});
       }
     }
 
@@ -563,29 +589,69 @@
       }
     }
 
-    async function pollSync() {
-      if (!DB_URL) return;
+    function initFirebase() {
+      const syncPill = document.getElementById('sync-pill');
+      if (!FIREBASE_CONFIG.databaseURL) {
+        syncPill.textContent = '로컬 모드 (URL 미설정)';
+        syncPill.classList.add('warn');
+        return;
+      }
       try {
-        const [sRes, pRes, vRes] = await Promise.all([
-          fetch(`${DB_URL}/rooms/${ROOM}/state.json`),
-          fetch(`${DB_URL}/rooms/${ROOM}/players.json`),
-          fetch(`${DB_URL}/rooms/${ROOM}/votes.json`)
-        ]);
-        const state = await sRes.json();
-        const players = await pRes.json();
-        const votes = await vRes.json();
+        firebase.initializeApp(FIREBASE_CONFIG);
+        db = firebase.database();
+        roomRef = db.ref(`rooms/${ROOM}`);
 
-        if (state && typeof state.slide === 'number' && !isHostUnlocked) {
-          applySlideUI(state.slide);
-        }
-        if (state && typeof state.reveal === 'boolean') {
-          revealVotes = state.reveal;
-        }
-        playersMap = players || {};
-        votesMap = votes || {};
-        renderRosterUI();
-        renderVoteUI();
-      } catch (_) {}
+        db.ref('.info/connected').on('value', snap => {
+          const connected = Boolean(snap.val());
+          syncPill.textContent = connected ? 'Firebase 실시간 연결됨' : '재연결 중...';
+          syncPill.classList.toggle('ok', connected);
+          syncPill.classList.toggle('err', !connected);
+          if (connected) {
+            clearError();
+            const pRef = roomRef.child(`presence/${sessionId}`);
+            pRef.onDisconnect().remove();
+            pRef.set({ name: playerName || '익명', lastSeen: firebase.database.ServerValue.TIMESTAMP });
+          }
+        });
+
+        setInterval(() => {
+          if (roomRef) {
+            roomRef.child(`presence/${sessionId}`).update({
+              name: playerName || '익명',
+              lastSeen: Date.now()
+            }).catch(() => {});
+          }
+          renderOnlineUI();
+        }, 8000);
+
+        roomRef.child('state').on('value', snap => {
+          const state = snap.val() || {};
+          if (typeof state.slide === 'number' && !isHostUnlocked) applySlideUI(state.slide);
+          if (typeof state.reveal === 'boolean') {
+            revealVotes = state.reveal;
+            renderVoteUI();
+          }
+        }, err => showError('상태 구독 실패(Rules 확인 필요): ' + err.message));
+
+        roomRef.child('players').on('value', snap => {
+          playersMap = snap.val() || {};
+          renderRosterUI();
+        }, err => showError('명단 구독 실패: ' + err.message));
+
+        roomRef.child('votes').on('value', snap => {
+          votesMap = snap.val() || {};
+          renderVoteUI();
+        }, err => showError('투표 구독 실패: ' + err.message));
+
+        roomRef.child('presence').on('value', snap => {
+          presenceMap = snap.val() || {};
+          renderOnlineUI();
+        }, err => showError('접속 인원 구독 실패: ' + err.message));
+      } catch (err) {
+        syncPill.textContent = '초기화 오류';
+        syncPill.classList.add('err');
+        showError('Firebase 초기화 실패: ' + err.message);
+      }
     }
 
     function goToQuizPage() {
@@ -622,16 +688,11 @@
     }
     function resetQTimer() { clearInterval(qInterval); qInterval = null; qSec = 60; document.getElementById('q-timer').textContent = fmt(qSec); }
 
-    const syncPill = document.getElementById('sync-pill');
-    if (DB_URL) {
-      syncPill.textContent = 'Firebase 동기화 활성';
-      syncPill.classList.add('ok');
-      pollSync();
-      setInterval(pollSync, 1500);
-    }
     renderRosterUI();
     updateHostUI();
     renderVoteUI();
+    renderOnlineUI();
+    initFirebase();
   </script>
 </body>
 </html>
