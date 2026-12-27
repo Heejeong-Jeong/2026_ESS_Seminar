@@ -63,7 +63,7 @@
     }
     .hidden { display: none !important; }
 
-    .hero { text-align: center; max-width: 760px; margin: 0 auto; width: 100%; }
+    .hero { text-align: center; max-width: 780px; margin: 0 auto; width: 100%; }
     .hero h1 { font-size: 2.05rem; margin-bottom: 8px; }
     .hero p { color: var(--muted); margin-bottom: 18px; }
 
@@ -122,7 +122,6 @@
     input[type="password"] { width: 140px; }
     .muted { color: var(--muted); font-size: 0.86rem; }
 
-    /* 양자택일 1/2 버튼 */
     .vote-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -210,6 +209,19 @@
       padding: 12px 14px;
       margin-top: 12px;
     }
+    .roster-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .roster-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+    }
   </style>
 </head>
 <body>
@@ -224,11 +236,21 @@
       </div>
     </div>
 
-    <!-- Slide 0: 인트로 & 진행자 인증 -->
+    <!-- Slide 0: 인트로 + 이름 등록 + 진행자 인증 -->
     <section class="slide" id="slide-0">
       <div class="hero">
         <h1>Interdisciplinary Seminar on Earth System Science</h1>
-        <p>참가자는 QR/링크로 접속해 대기하고, <strong>진행자 인증</strong> 후 시작하기를 누르면 전체 화면이 1번 선택으로 넘어갑니다.</p>
+        <p>참가자 이름을 먼저 등록한 뒤 대기하세요. <strong>진행자 인증</strong> 후 시작하기를 누르면 전체 화면이 1번 선택으로 넘어갑니다.</p>
+
+        <div class="result-box" style="text-align:left; margin-bottom:16px;">
+          <div class="form-row" style="margin-bottom:6px;">
+            <input type="text" id="player-name-input" placeholder="내 이름 (예: 지수_위성)" style="flex:1; min-width:200px;" onkeydown="if(event.key==='Enter') savePlayerName()" />
+            <button class="btn green sm" onclick="savePlayerName()">이름 등록/동기화</button>
+            <span class="pill" id="roster-count-pill">등록 0명</span>
+          </div>
+          <div class="muted" id="my-name-status">현재 등록된 이름: 없음</div>
+          <div class="roster-list" id="roster-list"></div>
+        </div>
 
         <div class="form-row" style="justify-content:center;">
           <span class="pill" id="host-status-pill">진행자 잠금 중</span>
@@ -274,6 +296,7 @@
             <div class="bar-1" id="bar-1" style="width:50%;"></div>
             <div class="bar-2" id="bar-2" style="width:50%;"></div>
           </div>
+          <div class="roster-list" id="vote-roster-detail"></div>
         </div>
       </div>
 
@@ -330,7 +353,7 @@
       <div class="hero">
         <h1>1부 마무리 → 3부 스피드 퀴즈</h1>
         <p>팀 구성·점수 집계는 시트/엑셀에서 이어가고, 아래 버튼으로 3부(<code>quiz.html</code>)로 넘어가세요.</p>
-        <a class="btn primary" href="quiz.html">3부 피날레 퀴즈(quiz.html) 입장 →</a>
+        <button class="btn primary" onclick="goToQuizPage()">3부 피날레 퀴즈(quiz.html) 입장 →</button>
       </div>
     </section>
 
@@ -343,7 +366,8 @@
 
   <script>
     // Firebase Realtime Database URL을 넣으면 실시간 동기화가 활성화됩니다.
-    const DB_URL = ''; // 예: 'https://YOUR-PROJECT-default-rtdb.firebaseio.com'
+    // 예: 'https://your-project-default-rtdb.firebaseio.com'
+    const DB_URL = '';
     const ROOM = 'ess2026';
     const HOST_CODE = '1234';
 
@@ -364,10 +388,12 @@
     const voterId = localStorage.getItem('ess_voter_id') || ('v_' + Math.random().toString(36).slice(2, 10));
     localStorage.setItem('ess_voter_id', voterId);
 
+    let playerName = localStorage.getItem('ess_player_name') || '';
     let isHostUnlocked = false;
     let currentSlide = 0;
     let revealVotes = false;
     let myVote = Number(localStorage.getItem('ess_my_vote') || 0);
+    let playersMap = JSON.parse(localStorage.getItem('ess_local_players') || '{}');
     let votesMap = JSON.parse(localStorage.getItem('ess_local_votes') || '{}');
 
     let curQ = 0, obsSec = 600, obsInterval = null, qSec = 60, qInterval = null;
@@ -417,6 +443,39 @@
       updateHostUI();
     }
 
+    async function savePlayerName() {
+      const val = document.getElementById('player-name-input').value.trim();
+      if (!val) {
+        alert('이름을 입력해 주세요.');
+        return;
+      }
+      playerName = val;
+      localStorage.setItem('ess_player_name', playerName);
+      playersMap[voterId] = playerName;
+      localStorage.setItem('ess_local_players', JSON.stringify(playersMap));
+      renderRosterUI();
+
+      if (DB_URL) {
+        await fetch(`${DB_URL}/rooms/${ROOM}/players/${voterId}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(playerName)
+        });
+      }
+    }
+
+    function renderRosterUI() {
+      document.getElementById('player-name-input').value = playerName;
+      document.getElementById('my-name-status').textContent = playerName
+        ? `현재 등록된 이름: ${playerName}`
+        : '현재 등록된 이름: 없음';
+      const names = Object.values(playersMap || {}).filter(Boolean);
+      document.getElementById('roster-count-pill').textContent = `등록 ${names.length}명`;
+      document.getElementById('roster-list').innerHTML = names.length
+        ? names.map(n => `<span class="roster-chip">${n}</span>`).join('')
+        : '<span class="muted">아직 등록된 참가자가 없습니다.</span>';
+    }
+
     async function patchRemoteState(patch) {
       if (!DB_URL) return;
       await fetch(`${DB_URL}/rooms/${ROOM}/state.json`, {
@@ -437,7 +496,7 @@
     async function submitVote(choice) {
       myVote = choice;
       localStorage.setItem('ess_my_vote', String(choice));
-      votesMap[voterId] = choice;
+      votesMap[voterId] = { name: playerName || '익명', choice };
       localStorage.setItem('ess_local_votes', JSON.stringify(votesMap));
       renderVoteUI();
 
@@ -445,7 +504,7 @@
         await fetch(`${DB_URL}/rooms/${ROOM}/votes/${voterId}.json`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(choice)
+          body: JSON.stringify({ name: playerName || '익명', choice })
         });
       }
     }
@@ -478,9 +537,9 @@
         ? `내 선택: ${myVote === 1 ? '1번 (팀)' : '2번 (개인)'}`
         : '내 선택: 아직 미투표';
 
-      const vals = Object.values(votesMap || {});
-      const c1 = vals.filter(v => Number(v) === 1).length;
-      const c2 = vals.filter(v => Number(v) === 2).length;
+      const entries = Object.values(votesMap || {}).filter(Boolean);
+      const c1 = entries.filter(v => Number(typeof v === 'object' ? v.choice : v) === 1).length;
+      const c2 = entries.filter(v => Number(typeof v === 'object' ? v.choice : v) === 2).length;
       const total = c1 + c2;
       document.getElementById('vote-count-pill').textContent = `총 투표 ${total}명`;
 
@@ -494,27 +553,44 @@
         document.getElementById('stat-2').textContent = `2번(개인): ${c2}명 (${p2}%)`;
         document.getElementById('bar-1').style.width = `${p1}%`;
         document.getElementById('bar-2').style.width = `${p2}%`;
+        document.getElementById('vote-roster-detail').innerHTML = entries
+          .map(v => {
+            const name = typeof v === 'object' ? (v.name || '익명') : '익명';
+            const choice = Number(typeof v === 'object' ? v.choice : v);
+            return `<span class="roster-chip">${name}: ${choice === 1 ? '1번(팀)' : '2번(개인)'}</span>`;
+          })
+          .join('');
       }
     }
 
     async function pollSync() {
       if (!DB_URL) return;
       try {
-        const [sRes, vRes] = await Promise.all([
+        const [sRes, pRes, vRes] = await Promise.all([
           fetch(`${DB_URL}/rooms/${ROOM}/state.json`),
+          fetch(`${DB_URL}/rooms/${ROOM}/players.json`),
           fetch(`${DB_URL}/rooms/${ROOM}/votes.json`)
         ]);
         const state = await sRes.json();
+        const players = await pRes.json();
         const votes = await vRes.json();
+
         if (state && typeof state.slide === 'number' && !isHostUnlocked) {
           applySlideUI(state.slide);
         }
         if (state && typeof state.reveal === 'boolean') {
           revealVotes = state.reveal;
         }
+        playersMap = players || {};
         votesMap = votes || {};
+        renderRosterUI();
         renderVoteUI();
       } catch (_) {}
+    }
+
+    function goToQuizPage() {
+      const names = Object.values(playersMap || {}).filter(Boolean);
+      window.location.href = `quiz.html${names.length ? `?players=${encodeURIComponent(names.join(','))}` : ''}`;
     }
 
     function startObsTimer() {
@@ -553,6 +629,7 @@
       pollSync();
       setInterval(pollSync, 1500);
     }
+    renderRosterUI();
     updateHostUI();
     renderVoteUI();
   </script>
