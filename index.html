@@ -3,534 +3,588 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>지구시스템과학 융합연구 세미나 | Interdisciplinary Seminar on Earth System Science</title>
+  <title>지구시스템과학 융합연구 세미나 - 기억의 조각</title>
   <style>
     :root {
-      --bg: #080d1a;
-      --panel: #101930;
-      --panel-2: #172342;
-      --text: #eef4ff;
-      --muted: #98a8cc;
-      --eco: #10b981;
-      --sat: #38bdf8;
-      --gold: #f59e0b;
-      --danger: #ef4444;
-      --border: rgba(255,255,255,0.12);
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-sub: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --red: #f43f5e;
+      --amber: #f59e0b;
+      --border: #334155;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      background: radial-gradient(circle at top right, rgba(56,189,248,0.12), transparent 45%),
-                  radial-gradient(circle at bottom left, rgba(16,185,129,0.12), transparent 45%),
-                  var(--bg);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      padding: 20px;
     }
+    .container { max-width: 1180px; margin: 0 auto; }
     header {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-      padding: 12px 20px; background: rgba(16,25,48,0.92); border-bottom: 1px solid var(--border);
-      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(8px);
+      text-align: center;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
     }
-    .brand { display: flex; flex-direction: column; }
-    .brand strong { font-size: 16px; }
-    .brand span { font-size: 11px; color: var(--muted); letter-spacing: 0.2px; }
-    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    button {
-      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
-      border-radius: 9px; padding: 8px 13px; font-size: 14px; cursor: pointer;
-    }
-    button:hover { filter: brightness(1.12); }
-    button.active { background: #2563eb; border-color: #60a5fa; }
-    button.primary { background: linear-gradient(135deg, var(--eco), #059669); border: none; font-weight: 700; color: #04130d; }
-    button.warn { background: rgba(245,158,11,0.2); border-color: var(--gold); }
-    button.danger { background: rgba(239,68,68,0.2); border-color: var(--danger); }
+    header h1 { font-size: 1.75rem; margin-bottom: 4px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
 
-    main { max-width: 1240px; margin: 0 auto; padding: 22px; }
+    .nav {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: #334155;
+      color: var(--text);
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); color: #0f172a; }
+    .btn.green { background: var(--green); color: #0f172a; }
+    .btn.red { background: var(--red); color: #fff; }
+    .btn.amber { background: var(--amber); color: #0f172a; }
+    .btn.active { outline: 2px solid var(--accent); }
+    .btn.sm { padding: 5px 10px; font-size: 0.82rem; }
+
     .card {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
-      padding: 20px; margin-bottom: 18px;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      margin-bottom: 18px;
     }
-    .hero {
-      text-align: center; padding: 52px 24px;
-      background: linear-gradient(160deg, rgba(16,185,129,0.12), rgba(56,189,248,0.12));
+    .hidden { display: none !important; }
+    .rule-box {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+      margin-bottom: 16px;
     }
-    .hero h2 { font-size: 34px; margin: 12px 0 6px; letter-spacing: -0.5px; }
-    .hero .subtitle-en { font-size: 17px; color: var(--sat); font-weight: 500; margin: 0 0 22px; letter-spacing: 0.4px; }
-    .pill-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
-    .pill { padding: 4px 12px; border-radius: 999px; font-size: 13px; background: rgba(255,255,255,0.08); border: 1px solid var(--border); }
-    .grid-2 { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    @media (max-width: 960px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
-    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    input, select {
-      background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      border-radius: 9px; padding: 10px 13px; font-size: 14px;
+    .form-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
     }
-    .muted { color: var(--muted); font-size: 13px; }
-    .hidden { display: none; }
-
-    .q-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin: 12px 0; }
-    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-    @media (max-width: 640px) { .choices { grid-template-columns: 1fr; } }
-    .choice {
-      text-align: left; padding: 16px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--panel-2);
+    input[type="text"], input[type="number"], select {
+      background: var(--card-sub);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.92rem;
     }
-    .choice.a { border-left: 5px solid var(--eco); }
-    .choice.b { border-left: 5px solid var(--sat); }
-    .choice.selected { outline: 3px solid var(--gold); }
+    input[type="number"] { width: 76px; text-align: center; }
 
-    .meter { height: 26px; border-radius: 999px; overflow: hidden; display: flex; background: #050811; border: 1px solid var(--border); margin: 10px 0; }
-    .meter-a { background: var(--eco); transition: width 0.35s ease; }
-    .meter-b { background: var(--sat); transition: width 0.35s ease; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 720px) { .grid-2 { grid-template-columns: 1fr; } }
 
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--muted); }
-    .score-pill { display: inline-block; min-width: 48px; text-align: center; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,0.09); font-weight: 700; }
-    .log-box { max-height: 220px; overflow: auto; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 13px; }
-    .log-item { padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.08); }
-    .podium-1 { border-color: var(--gold) !important; box-shadow: 0 0 0 1px rgba(245,158,11,0.35); }
+    .choice-card {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .choice-card h3 { color: var(--accent); font-size: 1rem; margin-bottom: 6px; }
+
+    .timer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .timer-display {
+      font-size: 2.1rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--amber);
+    }
+    .img-wrap {
+      width: 100%;
+      overflow: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #020617;
+      text-align: center;
+    }
+    .img-wrap img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .q-header {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .q-text {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 14px 0 18px;
+      word-break: keep-all;
+    }
+    .answer-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid var(--green);
+      font-size: 1.12rem;
+    }
+    .answer-box strong { color: var(--green); }
+    .controls {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 8px;
+      text-align: center;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.5);
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge.team { background: rgba(56, 189, 248, 0.2); color: var(--accent); }
+    .badge.solo { background: rgba(245, 158, 11, 0.2); color: var(--amber); }
+    .badge.upper { background: rgba(16, 185, 129, 0.2); color: var(--green); }
+    .badge.lower { background: rgba(244, 63, 94, 0.2); color: var(--red); }
+    .score-final { font-weight: 800; font-size: 1.05rem; color: var(--green); }
+    .muted { color: var(--muted); font-size: 0.85rem; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <strong>지구시스템과학 융합연구 세미나</strong>
-      <span>Interdisciplinary Seminar on Earth System Science</span>
+  <div class="container">
+    <header>
+      <h1>지구시스템과학 융합연구 세미나</h1>
+      <p>Interdisciplinary Seminar on Earth System Science · 기억의 조각</p>
+    </header>
+
+    <div class="nav">
+      <button class="btn active" id="tab-setup" onclick="switchMode('setup')">1. 선택 1 (팀/개인 등록)</button>
+      <button class="btn" id="tab-observe" onclick="switchMode('observe')">2. 그림 관찰 (10분)</button>
+      <button class="btn" id="tab-quiz" onclick="switchMode('quiz')">3. 퀴즈 풀기 (1분×10)</button>
+      <button class="btn" id="tab-score" onclick="switchMode('score')">4. 점수판 &amp; 선택 3</button>
+      <button class="btn" id="tab-review" onclick="switchMode('review')">정답 확인용 그림</button>
+      <button class="btn amber" onclick="goToQuizPage()">양자택일 다음 → 3부 퀴즈</button>
     </div>
-    <div class="nav-tabs">
-      <button id="tabIntro" class="active" onclick="go('intro')">인트로</button>
-      <button id="tabGame" onclick="go('game')">양자택일 투표</button>
-      <button id="tabMini" onclick="go('mini')">미니게임 4종</button>
-      <button id="tabHost" onclick="go('host')">진행자·점수 반영</button>
-      <button id="tabFinal" onclick="go('final')">개인전 순위</button>
-    </div>
-  </header>
 
-  <main>
-    <!-- 0. 인트로 화면 -->
-    <section id="viewIntro">
-      <div class="card hero">
-        <div class="pill-row">
-          <span class="pill">개인전 기본 (팀 구성은 게임별 유동 운영)</span>
-          <span class="pill">양자택일 + 미니게임 4종</span>
-        </div>
-        <h2>지구시스템과학 융합연구 세미나</h2>
-        <p class="subtitle-en">Interdisciplinary Seminar on Earth System Science</p>
-        <p class="muted" style="max-width:600px; margin:0 auto 24px; font-size:15px;">
-          고정 조 없이 각자 이름으로 입장해 참여합니다. 양자택일 투표와 미니게임 점수를 누적해
-          최종 개인전 순위를 가립니다.
-        </p>
-
-        <div class="row" style="justify-content:center; margin-bottom:24px;">
-          <input id="introNick" type="text" placeholder="이름 입력 (예: 김지구)" style="min-width:230px;" />
-          <button class="primary" onclick="startFromIntro()" style="padding:11px 24px; font-size:15px;">시작하기 →</button>
-        </div>
-
-        <div class="grid-3" style="text-align:left;">
-          <div class="card" style="margin:0;">
-            <strong>1. 개인 입장 · 자유 참여</strong>
-            <p class="muted" style="margin:6px 0 0;">1조·2조 고정 없이 각자 이름으로 투표하고 점수를 쌓습니다.</p>
-          </div>
-          <div class="card" style="margin:0;">
-            <strong>2. 미니게임 4종 수동 반영</strong>
-            <p class="muted" style="margin:6px 0 0;">소수파 베팅 · 픽셀 클로즈업 · 노-라벨 그래프 · 1분 초록 변명 점수 부여.</p>
-          </div>
-          <div class="card" style="margin:0;">
-            <strong>3. 실시간 개인전 순위</strong>
-            <p class="muted" style="margin:6px 0 0;">라운드 종료 정산과 보너스 점수가 즉시 개인 리더보드에 반영됩니다.</p>
-          </div>
-        </div>
+    <!-- 1. 선택 1 (팀/개인 등록) -->
+    <section id="view-setup" class="card">
+      <div class="rule-box">
+        <strong>선택 1:</strong> 게임 시작 전, 플레이 방식을 선택합니다. <strong>3인 혼성 팀(위성+생태)</strong>은 종료 시까지 해체·변경할 수 없습니다.
       </div>
-    </section>
-
-    <!-- 1. 양자택일 개인 투표 화면 -->
-    <section id="viewGame" class="hidden">
       <div class="grid-2">
-        <div class="card">
-          <div class="row" style="justify-content:space-between;">
-            <h2 style="margin:0;">양자택일 라운드</h2>
-            <span id="gameBadge" class="pill">R1 / 10</span>
-          </div>
-          <div class="q-box">
-            <div class="muted" id="gRuleNote">룰: 기본 워밍업</div>
-            <div id="gPrompt" style="font-size:21px; font-weight:800; margin-top:4px;"></div>
-            <div class="choices">
-              <button id="gBtnA" class="choice a" onclick="playerVote('A')"><strong>A.</strong> <span id="gChoiceA"></span></button>
-              <button id="gBtnB" class="choice b" onclick="playerVote('B')"><strong>B.</strong> <span id="gChoiceB"></span></button>
-            </div>
-          </div>
-          <div class="meter">
-            <div id="gMeterA" class="meter-a" style="width:50%"></div>
-            <div id="gMeterB" class="meter-b" style="width:50%"></div>
-          </div>
-          <div class="row" style="justify-content:space-between;">
-            <span id="gSummary" class="muted"></span>
-            <span id="gMyStatus" class="muted"></span>
-          </div>
+        <div class="choice-card">
+          <h3>&lt;1&gt; 팀 (3인 혼성)</h3>
+          <p class="muted">위성지구과학 + 지구생태 인원 포함 3명 고정.<br/>대표 1명 + 팀원 2명으로 등록 (종료까지 변경 불가).</p>
         </div>
+        <div class="choice-card">
+          <h3>&lt;2&gt; 개인 (1인 개인전)</h3>
+          <p class="muted">팀에 속하지 않고 단독으로 플레이합니다.<br/>본인의 맞춘 개수와 선택 결과만 반영됩니다.</p>
+        </div>
+      </div>
 
-        <div class="card">
-          <h2 style="margin:0 0 10px;">현재 개인전 TOP</h2>
-          <table>
-            <thead><tr><th>순위</th><th>이름</th><th>이번 선택</th><th>점수</th></tr></thead>
-            <tbody id="gameRankBody"></tbody>
-          </table>
-          <div class="row" style="margin-top:14px;">
-            <button onclick="go('mini')">미니게임 4종 보기</button>
-            <button class="primary" onclick="go('final')">전체 개인전 순위</button>
-          </div>
+      <h3 style="margin-bottom: 10px; font-size: 1.02rem;">참가 팀 / 개인 등록</h3>
+      <div class="form-row">
+        <select id="reg-type" onchange="toggleRegFields()">
+          <option value="team">3인 팀 (위성+생태)</option>
+          <option value="solo">1인 개인</option>
+        </select>
+        <input type="text" id="reg-name" placeholder="팀명 또는 참가자 이름" style="min-width:180px;" />
+        <input type="text" id="reg-members" placeholder="대표 / 팀원1 / 팀원2 (메모용)" style="min-width:240px;" />
+        <button class="btn primary" onclick="addEntry()">추가</button>
+      </div>
+      <div id="setup-list" class="muted"></div>
+    </section>
+
+    <!-- 2. 그림 관찰 (10분) -->
+    <section id="view-observe" class="card hidden">
+      <div class="rule-box">
+        <strong>관찰 규칙:</strong> <strong>10분 동안</strong> 건물 내부 일러스트(<code>01_memory.png</code>)의 인원, 이름표, 색상, 위치를 기억하세요.
+      </div>
+      <div class="timer-bar">
+        <div class="timer-display" id="obs-timer">10:00</div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn primary" onclick="startObsTimer()">시작</button>
+          <button class="btn" onclick="pauseObsTimer()">일시정지</button>
+          <button class="btn" onclick="resetObsTimer()">리셋</button>
         </div>
+      </div>
+      <div class="img-wrap">
+        <img src="01_memory.png" alt="기억의 조각 건물 내부 일러스트" />
       </div>
     </section>
 
-    <!-- 2. 미니게임 4종 화면 -->
-    <section id="viewMini" class="hidden">
-      <div class="grid-2">
-        <div class="card">
-          <h3>1. 소수파 비율 베팅</h3>
-          <p class="muted">예상 투표 비율(예: 60:40)을 예측하고 오차가 적은 참가자에게 가산점.</p>
-          <button onclick="quickMiniGo('미니게임 1: 소수파 비율 베팅')">진행자 점수판에서 반영</button>
+    <!-- 3. 퀴즈 풀기 -->
+    <section id="view-quiz" class="card hidden">
+      <div class="timer-bar">
+        <div class="q-header" id="q-progress">Q1 / 10</div>
+        <div class="timer-display" id="q-timer">01:00</div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn primary" onclick="startQTimer()">1분 시작</button>
+          <button class="btn" onclick="resetQTimer()">리셋</button>
         </div>
-        <div class="card">
-          <h3>2. 픽셀 · 클로즈업 줌아웃</h3>
-          <p class="muted">위성 격자·생태 현장 극단 클로즈업을 3단계로 축소하며 맞추기.</p>
-          <button onclick="quickMiniGo('미니게임 2: 픽셀·클로즈업')">진행자 점수판에서 반영</button>
-        </div>
-        <div class="card">
-          <h3>3. 노-라벨 그래프 해석 배틀</h3>
-          <p class="muted">축 라벨 없는 곡선·반례를 보고 설득력 있는 메커니즘 해석에 가산점.</p>
-          <button onclick="quickMiniGo('미니게임 3: 노-라벨 그래프')">진행자 점수판에서 반영</button>
-        </div>
-        <div class="card">
-          <h3>4. 1분 초록 변명</h3>
-          <p class="muted">가장 황당한 선택지를 학술 발표 톤으로 1분 방어.</p>
-          <button onclick="quickMiniGo('미니게임 4: 1분 초록 변명')">진행자 점수판에서 반영</button>
-        </div>
+      </div>
+      <div class="q-text" id="q-text">문제가 여기에 표시됩니다.</div>
+      <button class="btn green" onclick="toggleAnswer()">정답 보기 / 숨기기</button>
+      <div class="answer-box hidden" id="answer-box">
+        <strong>정답:</strong> <span id="q-answer"></span>
+      </div>
+      <div class="controls">
+        <button class="btn" onclick="prevQ()">← 이전 문제</button>
+        <button class="btn primary" onclick="nextQ()">다음 문제 →</button>
       </div>
     </section>
 
-    <!-- 3. 진행자·점수 반영 화면 -->
-    <section id="viewHost" class="hidden">
-      <div class="grid-2">
-        <div>
-          <div class="card">
-            <h2 style="margin:0 0 10px;">라운드 제어 & 개인 정산</h2>
-            <div class="row" style="margin-bottom:10px;">
-              <select id="hostQSelect" onchange="changeQ(this.value)" style="flex:1;"></select>
-              <button onclick="stepQ(-1)">이전</button>
-              <button onclick="stepQ(1)">다음</button>
-            </div>
-            <div class="row">
-              <button class="primary" onclick="settleRound()">라운드 종료 & 개인 점수 반영</button>
-              <button class="warn" onclick="undoLast()">직전 반영 취소(Undo)</button>
-              <button class="danger" onclick="resetAll()">전체 초기화</button>
-            </div>
-            <div class="muted" style="margin-top:8px;">
-              기본 정산: 다수결 선택자 +1점, 박빙(차이 ≤ 20%p) 시 투표자 전원 추가 +1점.
-            </div>
-          </div>
-
-          <div class="card">
-            <h2 style="margin:0 0 10px;">개인별 점수 수동 추가 (미니게임/보너스)</h2>
-            <div class="row" style="margin-bottom:10px;">
-              <select id="scoreSource" style="flex:1;">
-                <option value="미니게임 1: 소수파 비율 베팅">미니게임 1: 소수파 비율 베팅</option>
-                <option value="미니게임 2: 픽셀·클로즈업">미니게임 2: 픽셀·클로즈업</option>
-                <option value="미니게임 3: 노-라벨 그래프">미니게임 3: 노-라벨 그래프</option>
-                <option value="미니게임 4: 1분 초록 변명">미니게임 4: 1분 초록 변명</option>
-                <option value="라운드 보너스">라운드 보너스</option>
-                <option value="사회자 픽">사회자 픽</option>
-              </select>
-            </div>
-            <div class="row" style="margin-bottom:12px;">
-              <input id="newPlayerName" type="text" placeholder="참가자 이름 직접 추가" style="flex:1;" />
-              <button onclick="addPlayer()">등록</button>
-            </div>
-            <div id="hostPlayerControls"></div>
-          </div>
+    <!-- 4. 수동 점수판 & 선택 3 -->
+    <section id="view-score" class="card hidden">
+      <div class="rule-box">
+        <strong>진행자 수동 반영:</strong> 각 팀/개인의 맞춘 개수(0~10)를 입력하면, <strong>상위/하위 구간</strong>을 확인하고 <strong>선택 3-1(독식/헌신)</strong> · <strong>선택 3-2(희생/질책)</strong> 및 보너스를 체크해 최종 승점을 계산할 수 있습니다.
+      </div>
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div class="choice-card">
+          <h3>선택 3-1 (상위 팀)</h3>
+          <p class="muted">&lt;1&gt; 독식: 대표 +5 / 팀원 각 +1<br/>&lt;2&gt; 헌신: 대표 +1 / 팀원 각 +3</p>
         </div>
-
-        <div>
-          <div class="card">
-            <h2 style="margin:0 0 10px;">점수 반영 로그</h2>
-            <div id="logBox" class="log-box"></div>
-          </div>
-          <div class="card">
-            <h2 style="margin:0 0 10px;">QR / 접속 안내</h2>
-            <input id="shareUrl" type="text" readonly style="width:100%; margin-bottom:8px;" />
-            <div class="muted">실제 다중 기기(25명 폰) 실시간 동기화는 Firebase/Supabase 연결 시 활성화됩니다.</div>
-          </div>
+        <div class="choice-card">
+          <h3>선택 3-2 (하위 팀)</h3>
+          <p class="muted">&lt;1&gt; 희생: 대표 -3 / 팀원 0<br/>&lt;2&gt; 질책: 대표 0 / 팀원 각 -2</p>
         </div>
       </div>
-    </section>
 
-    <!-- 4. 최종 개인전 리더보드 -->
-    <section id="viewFinal" class="hidden">
-      <div class="card">
-        <div class="row" style="justify-content:space-between;">
-          <div>
-            <h2 style="margin:0;">최종 개인전 리더보드</h2>
-            <div class="muted">양자택일 라운드 정산 + 미니게임 + 보너스 점수 합산</div>
-          </div>
-          <span id="leaderBadge" class="pill">집계 중</span>
-        </div>
-        <table style="margin-top:14px;">
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-bottom:8px; flex-wrap:wrap;">
+        <button class="btn amber sm" onclick="autoSplitRank()">상위/하위 자동 표시 (중앙값 기준)</button>
+        <button class="btn sm" onclick="copyResults()">결과 텍스트 복사</button>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
           <thead>
-            <tr><th>순위</th><th>이름</th><th>누적 점수</th></tr>
+            <tr>
+              <th>구분</th>
+              <th>이름 (구성원)</th>
+              <th>맞춘 개수</th>
+              <th>구간</th>
+              <th>팀 보너스 (+1)</th>
+              <th>선택 3 적용</th>
+              <th>승점 조정(수동)</th>
+              <th>최종 합계</th>
+              <th>삭제</th>
+            </tr>
           </thead>
-          <tbody id="finalBody"></tbody>
+          <tbody id="score-tbody"></tbody>
         </table>
       </div>
+
+      <!-- 양자택일 이후 3부 퀴즈(quiz.html) 이동 배너 -->
+      <div class="rule-box" style="margin-top:18px; margin-bottom:0; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div>
+          <strong>양자택일·정산 완료 후:</strong> 1부 결과는 <code>결과 텍스트 복사</code>로 백업한 뒤, 피날레 20문항 스피드 퀴즈로 넘어가세요.<br/>
+          <span class="muted">※ 현재 등록된 이름 목록이 <code>quiz.html</code> 드롭다운으로 자동 전달됩니다.</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn amber" onclick="copyResults()">1부 결과 복사</button>
+          <button class="btn primary" onclick="goToQuizPage()">양자택일 다음 → 3부 퀴즈 (quiz.html)</button>
+        </div>
+      </div>
     </section>
-  </main>
+
+    <!-- 정답 확인용 그림 -->
+    <section id="view-review" class="card hidden">
+      <div class="rule-box">채점 및 이의 제기 확인용 전체 그림입니다. (<code>01_memory.png</code>)</div>
+      <div class="img-wrap">
+        <img src="01_memory.png" alt="정답 확인용 그림" />
+      </div>
+    </section>
+  </div>
 
   <script>
-    const KEY = "es_seminar_solo_v1";
+    const STORAGE_KEY = 'ess_memory_entries_v1';
+
     const QUESTIONS = [
-      { prompt: "1. 현장 조사 중 거머리·진드기 떼 vs 전처리 중 하드 날아가 3일 재작업", a: "거머리·진드기 떼", b: "하드 3일 재작업", rule: "기본 워밍업" },
-      { prompt: "2. 구름 낀 날 위성 패스 통째로 날림 vs 폭우 속 야외 센서 회수", a: "위성 패스 손실", b: "폭우 속 센서 회수", rule: "블라인드 투표" },
-      { prompt: "3. 평생 지상 플롯만 vs 평생 위성 픽셀만", a: "지상 플롯만", b: "위성 픽셀만", rule: "소수파 반론 보너스" },
-      { prompt: "4. 초고해상도(cm급) 연 1회 vs 30m급 매일 관측", a: "cm급 연 1회", b: "30m급 매일", rule: "비율 힌트 라운드" },
-      { prompt: "5. 불확실성 크게 그린 정직한 그림 vs 평균선만 깔끔한 그림", a: "정직한 불확실성", b: "깔끔한 평균선", rule: "교수·박사 촌평" },
-      { prompt: "6. p < 0.01 유의미하지만 해석 애매 vs 현장 감각 확실·표본 부족", a: "p < 0.01 모형", b: "현장 감각 직관", rule: "해석 토론 라운드" },
-      { prompt: "7. 오탐(FP) 늘어도 안 놓침 vs 미탐(FN) 늘어도 오경보 없음", a: "고재현(FP 허용)", b: "고정밀(FN 허용)", rule: "정보전 라운드" },
-      { prompt: "8. 내 데이터셋 오픈소스 공개 vs 내 아이디어 남의 논문 선출판", a: "데이터셋 공개", b: "아이디어 선출판", rule: "더블 다운" },
-      { prompt: "9. 지도교수·선배와 10년 같은 조 vs 완전 타분야 이직(연봉 2배)", a: "10년 같은 조", b: "타분야 이직", rule: "비공개 투표" },
-      { prompt: "10. 양자택일 100문제 더 하기 vs 지금 당장 퀴즈 10문제 풀기", a: "양자택일 100문제", b: "퀴즈 10문제", rule: "최종 역전" }
+      { q: "서버실(Server Room) 검은 랙 앞에 서 있는 연구원은 총 몇 명인가요?", a: "2명 (만문, 수민)" },
+      { q: "지구생태 실험실 하단 구석에 나란히 놓인 분리수거함(휴지통)은 몇 개인가요?", a: "3개" },
+      { q: "세미나실 단상 왼쪽에서 마이크 앞에 서 있는 발표자의 이름(영어 표기)은 무엇인가요?", a: "Prof. Kim" },
+      { q: "세미나실 스크린 오른쪽에 서 있는 여성 발표자의 이름(영어 표기)은 무엇인가요?", a: "Dr. Park" },
+      { q: "위성지구과학 연구실 오른쪽 문 앞 화이트보드 근처에 서 있는 인물의 이름은 무엇인가요?", a: "Chloe" },
+      { q: "지구생태학 연구실 가운데 테이블에서 식물을 살피고 있는 연구원의 이름(영어 표기)은 무엇인가요?", a: "Dr. Han" },
+      { q: "지구생태 실험실 중앙 시약병 선반 앞 연구원의 이름(영어 표기)은 무엇인가요?", a: "Dr. Choi" },
+      { q: "서버실 바로 위층에 위치한 공간의 이름은 무엇인가요?", a: "세미나실 (Seminar Room)" },
+      { q: "지구생태학 연구실과 서버실 사이에 상자를 들고 걸어가는 인물의 상의 색상은 무엇인가요?", a: "노란색 계열" },
+      { q: "세미나실 스크린 왼쪽 벽에 걸려 있는 시계는 원형인가요, 사각형인가요?", a: "원형" }
     ];
 
-    function initState() {
-      return {
-        qIndex: 0,
-        me: "",
-        players: [],
-        votes: {}, // playerName -> 'A' | 'B'
-        logs: []
-      };
+    function defaultEntries() {
+      return [
+        { id: 1, type: 'team', name: '1팀 (예시)', members: '대표A / 팀원B / 팀원C', correct: 0, rank: '', bonus: false, choice3: 'none', manualAdj: 0 },
+        { id: 2, type: 'solo', name: '개인1 (예시)', members: '-', correct: 0, rank: '', bonus: false, choice3: 'none', manualAdj: 0 }
+      ];
     }
 
-    let state = loadState();
-    const bc = ("BroadcastChannel" in window) ? new BroadcastChannel("es_seminar_solo_sync") : null;
-
-    function loadState() {
+    function loadEntries() {
       try {
-        const raw = localStorage.getItem(KEY);
-        return raw ? { ...initState(), ...JSON.parse(raw) } : initState();
-      } catch { return initState(); }
-    }
-    function saveState() {
-      localStorage.setItem(KEY, JSON.stringify(state));
-      if (bc) bc.postMessage(state);
-      render();
-    }
-    if (bc) bc.onmessage = (e) => { state = { ...initState(), ...e.data }; render(); };
-
-    function go(view) {
-      ["intro", "game", "mini", "host", "final"].forEach(v => {
-        document.getElementById("view" + v[0].toUpperCase() + v.slice(1)).classList.toggle("hidden", v !== view);
-        document.getElementById("tab" + v[0].toUpperCase() + v.slice(1)).classList.toggle("active", v === view);
-      });
-      render();
-    }
-
-    function ensurePlayer(name) {
-      if (!name) return null;
-      let p = state.players.find(x => x.name === name);
-      if (!p) {
-        p = { id: "p_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), name, score: 0 };
-        state.players.push(p);
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(saved) && saved.length > 0 ? saved : defaultEntries();
+      } catch {
+        return defaultEntries();
       }
-      return p;
     }
 
-    function startFromIntro() {
-      const name = (document.getElementById("introNick").value || "").trim();
-      if (!name) {
-        alert("참여할 이름을 입력해 주세요.");
-        document.getElementById("introNick").focus();
+    function saveEntries() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+    }
+
+    let entries = loadEntries();
+    let nextId = entries.reduce((max, e) => Math.max(max, e.id || 0), 0) + 1;
+
+    let cur = 0;
+    let obsSec = 600, obsInterval = null;
+    let qSec = 60, qInterval = null;
+
+    function fmt(s) {
+      const m = String(Math.floor(s / 60)).padStart(2, '0');
+      const sec = String(s % 60).padStart(2, '0');
+      return `${m}:${sec}`;
+    }
+
+    function switchMode(mode) {
+      ['setup', 'observe', 'quiz', 'score', 'review'].forEach(m => {
+        document.getElementById('view-' + m).classList.toggle('hidden', m !== mode);
+        document.getElementById('tab-' + m).classList.toggle('active', m === mode);
+      });
+      if (mode === 'quiz') renderQ();
+      if (mode === 'score') renderScoreTable();
+      if (mode === 'setup') renderSetupList();
+    }
+
+    function goToQuizPage() {
+      saveEntries();
+      const names = entries.map(e => e.name).filter(Boolean);
+      const query = names.length ? `?players=${encodeURIComponent(names.join(','))}` : '';
+      window.location.href = `quiz.html${query}`;
+    }
+
+    function toggleRegFields() {
+      const t = document.getElementById('reg-type').value;
+      document.getElementById('reg-members').classList.toggle('hidden', t === 'solo');
+    }
+
+    function addEntry() {
+      const type = document.getElementById('reg-type').value;
+      const name = document.getElementById('reg-name').value.trim();
+      const members = type === 'team' ? (document.getElementById('reg-members').value.trim() || '구성원 미입력') : '-';
+      if (!name) { alert('팀명 또는 참가자 이름을 입력해 주세요.'); return; }
+      entries.push({ id: nextId++, type, name, members, correct: 0, rank: '', bonus: false, choice3: 'none', manualAdj: 0 });
+      saveEntries();
+      document.getElementById('reg-name').value = '';
+      document.getElementById('reg-members').value = '';
+      renderSetupList();
+      renderScoreTable();
+    }
+
+    function removeEntry(id) {
+      entries = entries.filter(e => e.id !== id);
+      saveEntries();
+      renderSetupList();
+      renderScoreTable();
+    }
+
+    function renderSetupList() {
+      const box = document.getElementById('setup-list');
+      if (entries.length === 0) {
+        box.textContent = '등록된 팀/개인이 없습니다.';
         return;
       }
-      state.me = name;
-      ensurePlayer(name);
-      saveState();
-      go("game");
+      box.innerHTML = entries.map(e =>
+        `<span style="display:inline-flex;align-items:center;gap:6px;background:#0b1220;border:1px solid #334155;padding:6px 10px;border-radius:8px;margin:4px;">
+          <span class="badge ${e.type}">${e.type === 'team' ? '3인팀' : '개인'}</span>
+          <strong style="color:#f8fafc;">${e.name}</strong>
+          <button class="btn red sm" style="padding:2px 6px;" onclick="removeEntry(${e.id})">×</button>
+        </span>`
+      ).join('');
     }
 
-    function playerVote(choice) {
-      if (!state.me) {
-        alert("먼저 인트로에서 이름을 입력해 주세요.");
-        return go("intro");
-      }
-      ensurePlayer(state.me);
-      state.votes[state.me] = choice;
-      saveState();
-    }
-
-    function changeQ(v) { state.qIndex = Number(v); saveState(); }
-    function stepQ(d) { state.qIndex = (state.qIndex + d + QUESTIONS.length) % QUESTIONS.length; saveState(); }
-
-    function settleRound() {
-      let a = 0, b = 0;
-      Object.values(state.votes).forEach(v => { if (v === "A") a++; if (v === "B") b++; });
-      const total = a + b;
-      if (!total) return alert("반영할 투표가 없습니다.");
-      const prevScores = {};
-      state.players.forEach(p => { prevScores[p.id] = p.score; });
-
-      const maj = a > b ? "A" : b > a ? "B" : null;
-      const close = Math.abs(a - b) / total <= 0.2;
-      let awarded = 0;
-      state.players.forEach(p => {
-        const v = state.votes[p.name];
-        if (!v) return;
-        let d = 0;
-        if (maj && v === maj) d += 1;
-        if (close) d += 1;
-        if (d > 0) { p.score += d; awarded++; }
+    function autoSplitRank() {
+      if (entries.length === 0) return;
+      const sorted = [...entries].map(e => Number(e.correct) || 0).sort((a, b) => b - a);
+      const mid = sorted[Math.floor((sorted.length - 1) / 2)];
+      entries.forEach(e => {
+        e.rank = (Number(e.correct) || 0) >= mid ? 'upper' : 'lower';
       });
-
-      state.logs.unshift({
-        kind: "round",
-        prevScores,
-        title: `R${state.qIndex + 1} 정산 (${total}명 투표: A ${a} / B ${b})`,
-        detail: `${awarded}명에게 점수 반영${close ? " (박빙 보너스 포함)" : ""}`
-      });
-      state.votes = {};
-      saveState();
+      saveEntries();
+      renderScoreTable();
     }
 
-    function addPlayer() {
-      const name = (document.getElementById("newPlayerName").value || "").trim();
-      if (!name) return;
-      ensurePlayer(name);
-      document.getElementById("newPlayerName").value = "";
-      saveState();
+    function getChoice3Summary(choice) {
+      if (choice === 'monopoly') return '독식(대표+5/팀원+1)';
+      if (choice === 'devote') return '헌신(대표+1/팀원+3)';
+      if (choice === 'sacrifice') return '희생(대표-3/팀원0)';
+      if (choice === 'scold') return '질책(대표0/팀원-2)';
+      return '-';
     }
 
-    function adjustScore(id, d) {
-      const p = state.players.find(x => x.id === id);
-      if (!p) return;
-      const src = document.getElementById("scoreSource").value;
-      const prevScore = p.score;
-      p.score += d;
-      state.logs.unshift({
-        kind: "manual",
-        pid: id,
-        prevScore,
-        title: `[${src}] ${p.name} ${d >= 0 ? "+" : ""}${d}점`,
-        detail: `누적 ${p.score}점`
-      });
-      saveState();
+    function calcFinal(e) {
+      return (Number(e.correct) || 0) + (e.bonus ? 1 : 0) + (Number(e.manualAdj) || 0);
     }
 
-    function undoLast() {
-      const last = state.logs.shift();
-      if (!last) return;
-      if (last.kind === "round") {
-        state.players.forEach(p => {
-          if (last.prevScores[p.id] !== undefined) p.score = last.prevScores[p.id];
-        });
-      } else if (last.kind === "manual") {
-        const p = state.players.find(x => x.id === last.pid);
-        if (p) p.score = last.prevScore;
-      }
-      saveState();
+    function updateEntry(id, field, value) {
+      const target = entries.find(e => e.id === id);
+      if (!target) return;
+      target[field] = value;
+      saveEntries();
+      renderScoreTable();
     }
 
-    function quickMiniGo(label) {
-      document.getElementById("scoreSource").value = label;
-      go("host");
-    }
-
-    function resetAll() {
-      if (!confirm("모든 참가자 점수, 투표, 로그를 초기화할까요?")) return;
-      state = initState();
-      saveState();
-    }
-
-    function render() {
-      const q = QUESTIONS[state.qIndex];
-      let a = 0, b = 0;
-      Object.values(state.votes).forEach(v => { if (v === "A") a++; if (v === "B") b++; });
-      const total = a + b;
-      const pctA = total ? Math.round((a / total) * 100) : 50;
-      const pctB = total ? 100 - pctA : 50;
-
-      document.getElementById("gameBadge").textContent = `R${state.qIndex + 1} / ${QUESTIONS.length}`;
-      document.getElementById("gRuleNote").textContent = `룰: ${q.rule}`;
-      document.getElementById("gPrompt").textContent = q.prompt;
-      document.getElementById("gChoiceA").textContent = q.a;
-      document.getElementById("gChoiceB").textContent = q.b;
-      document.getElementById("gMeterA").style.width = pctA + "%";
-      document.getElementById("gMeterB").style.width = pctB + "%";
-      document.getElementById("gSummary").textContent = `총 ${total}명 투표 (A ${a} : B ${b})`;
-
-      const myPick = state.me ? state.votes[state.me] : null;
-      document.getElementById("gMyStatus").textContent = state.me
-        ? `${state.me} · 선택: ${myPick || "투표 전"}`
-        : "인트로에서 이름을 입력해 주세요";
-      document.getElementById("gBtnA").classList.toggle("selected", myPick === "A");
-      document.getElementById("gBtnB").classList.toggle("selected", myPick === "B");
-
-      const sel = document.getElementById("hostQSelect");
-      if (sel.options.length !== QUESTIONS.length) {
-        sel.innerHTML = QUESTIONS.map((x, i) => `<option value="${i}">${x.prompt}</option>`).join("");
-      }
-      sel.value = String(state.qIndex);
-
-      const ranked = [...state.players].sort((x, y) => y.score - x.score);
-      document.getElementById("gameRankBody").innerHTML = ranked.length
-        ? ranked.slice(0, 8).map((p, i) => `
+    function renderScoreTable() {
+      const tbody = document.getElementById('score-tbody');
+      tbody.innerHTML = entries.map(e => {
+        const rankBadge = e.rank === 'upper'
+          ? '<span class="badge upper">상위</span>'
+          : e.rank === 'lower'
+          ? '<span class="badge lower">하위</span>'
+          : '<span class="muted">-</span>';
+        return `
           <tr>
-            <td>${i + 1}위</td>
-            <td><strong>${p.name}</strong></td>
-            <td>${state.votes[p.name] || "-"}</td>
-            <td><span class="score-pill">${p.score}</span></td>
+            <td><span class="badge ${e.type}">${e.type === 'team' ? '3인팀' : '개인'}</span></td>
+            <td style="text-align:left;">
+              <strong>${e.name}</strong><br/>
+              <span class="muted">${e.members}</span>
+            </td>
+            <td><input type="number" min="0" max="10" value="${e.correct}" onchange="updateEntry(${e.id}, 'correct', Number(this.value))" /></td>
+            <td>${rankBadge}</td>
+            <td>
+              <input type="checkbox" ${e.bonus ? 'checked' : ''} onchange="updateEntry(${e.id}, 'bonus', this.checked)" style="transform:scale(1.25);cursor:pointer;" />
+            </td>
+            <td>
+              <select onchange="updateEntry(${e.id}, 'choice3', this.value)">
+                <option value="none" ${e.choice3 === 'none' ? 'selected' : ''}>미선택</option>
+                <option value="monopoly" ${e.choice3 === 'monopoly' ? 'selected' : ''}>3-1 독식 (대표+5/팀원+1)</option>
+                <option value="devote" ${e.choice3 === 'devote' ? 'selected' : ''}>3-1 헌신 (대표+1/팀원+3)</option>
+                <option value="sacrifice" ${e.choice3 === 'sacrifice' ? 'selected' : ''}>3-2 희생 (대표-3/팀원0)</option>
+                <option value="scold" ${e.choice3 === 'scold' ? 'selected' : ''}>3-2 질책 (대표0/팀원-2)</option>
+              </select>
+            </td>
+            <td><input type="number" value="${e.manualAdj}" onchange="updateEntry(${e.id}, 'manualAdj', Number(this.value))" /></td>
+            <td class="score-final">${calcFinal(e)}</td>
+            <td><button class="btn red sm" onclick="removeEntry(${e.id})">삭제</button></td>
           </tr>
-        `).join("")
-        : `<tr><td colspan="4" class="muted">아직 입장한 참가자가 없습니다.</td></tr>`;
-
-      document.getElementById("hostPlayerControls").innerHTML = state.players.length
-        ? state.players.map(p => `
-          <div class="row" style="justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--border);">
-            <strong>${p.name}</strong>
-            <div class="row">
-              <span class="score-pill">${p.score}점</span>
-              <button onclick="adjustScore('${p.id}', -1)">-1</button>
-              <button onclick="adjustScore('${p.id}', 1)">+1</button>
-              <button onclick="adjustScore('${p.id}', 2)">+2</button>
-              <button onclick="adjustScore('${p.id}', 3)">+3</button>
-            </div>
-          </div>
-        `).join("")
-        : `<div class="muted">인트로에서 입장하거나 위에서 이름을 직접 등록하세요.</div>`;
-
-      document.getElementById("leaderBadge").textContent = ranked.length
-        ? `현재 1위: ${ranked[0].name} (${ranked[0].score}점)`
-        : "참가자 대기 중";
-
-      document.getElementById("finalBody").innerHTML = ranked.length
-        ? ranked.map((p, i) => `
-          <tr class="${i === 0 ? "podium-1" : ""}">
-            <td><strong>${i + 1}위</strong></td>
-            <td>${p.name}</td>
-            <td><span class="score-pill">${p.score}점</span></td>
-          </tr>
-        `).join("")
-        : `<tr><td colspan="3" class="muted">아직 기록이 없습니다.</td></tr>`;
-
-      document.getElementById("logBox").innerHTML = state.logs.length
-        ? state.logs.map(l => `<div class="log-item"><strong>${l.title}</strong><div class="muted">${l.detail}</div></div>`).join("")
-        : `<div class="muted">반영 기록이 없습니다.</div>`;
-
-      document.getElementById("shareUrl").value = `${location.origin}${location.pathname}`;
+        `;
+      }).join('');
     }
 
-    render();
+    function copyResults() {
+      const lines = entries.map(e =>
+        `[${e.type === 'team' ? '3인팀' : '개인'}] ${e.name} | 맞춘개수:${e.correct} | 보너스:${e.bonus ? '+1' : '0'} | 선택3:${getChoice3Summary(e.choice3)} | 수동조정:${e.manualAdj} | 합계:${calcFinal(e)}`
+      );
+      navigator.clipboard.writeText(lines.join('\n')).then(() => {
+        alert('결과가 클립보드에 복사되었습니다!');
+      });
+    }
+
+    function startObsTimer() {
+      if (obsInterval) return;
+      obsInterval = setInterval(() => {
+        if (obsSec > 0) {
+          obsSec--;
+          document.getElementById('obs-timer').textContent = fmt(obsSec);
+        } else {
+          clearInterval(obsInterval);
+          obsInterval = null;
+          alert('10분 관찰 시간이 종료되었습니다!');
+        }
+      }, 1000);
+    }
+    function pauseObsTimer() { clearInterval(obsInterval); obsInterval = null; }
+    function resetObsTimer() {
+      pauseObsTimer();
+      obsSec = 600;
+      document.getElementById('obs-timer').textContent = fmt(obsSec);
+    }
+
+    function renderQ() {
+      document.getElementById('q-progress').textContent = `Q${cur + 1} / ${QUESTIONS.length}`;
+      document.getElementById('q-text').textContent = QUESTIONS[cur].q;
+      document.getElementById('q-answer').textContent = QUESTIONS[cur].a;
+      document.getElementById('answer-box').classList.add('hidden');
+      resetQTimer();
+    }
+    function toggleAnswer() { document.getElementById('answer-box').classList.toggle('hidden'); }
+    function prevQ() { if (cur > 0) { cur--; renderQ(); } }
+    function nextQ() { if (cur < QUESTIONS.length - 1) { cur++; renderQ(); } }
+
+    function startQTimer() {
+      if (qInterval) return;
+      qInterval = setInterval(() => {
+        if (qSec > 0) {
+          qSec--;
+          document.getElementById('q-timer').textContent = fmt(qSec);
+        } else {
+          clearInterval(qInterval);
+          qInterval = null;
+        }
+      }, 1000);
+    }
+    function resetQTimer() {
+      clearInterval(qInterval);
+      qInterval = null;
+      qSec = 60;
+      document.getElementById('q-timer').textContent = fmt(qSec);
+    }
+
+    renderSetupList();
+    renderScoreTable();
   </script>
 </body>
 </html>
